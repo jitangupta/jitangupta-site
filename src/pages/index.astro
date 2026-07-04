@@ -11,12 +11,12 @@ const caseStudies = (await getCollection("caseStudies"))
 
 const liveBuilds = builds.slice(0, 4);
 
-const homeTitle = "Jitan Gupta — Engineer building AI infrastructure & developer tooling";
+const homeTitle = "Jitan Gupta — Applied AI engineer building agents, MCP servers & developer tooling";
 const homeDescription =
-  "I build Cloud Infrastructure and developer tools with AI, in public. Ten years shipping production software. Now building at the AI layer: MCP servers, agent workflows, and the small tools that make AI tools actually useful to engineers.";
+  "I build AI agents, MCP servers, and developer tools, in public. Ten years shipping production software. Now applied AI engineering: agent workflows, RAG experiments in the homelab, and the small tools that make AI actually useful to engineers.";
 
 const aiSummaryPrompt = encodeURIComponent(
-  "I want to understand what Jitan Gupta does at jitangupta.com. He is a Mumbai-based engineer building AI infrastructure and developer tooling in public — MCP servers, agent workflows, Chrome extensions, and pre-merge frameworks for AI-generated code. Ten years of production engineering behind it. Summarize what he builds, how he works, and why senior engineers, AI builders, and founders might follow his work: https://jitangupta.com/",
+  "I want to understand what Jitan Gupta does at jitangupta.com. He is a Mumbai-based applied AI engineer building in public — AI agents, MCP servers, Chrome extensions, RAG experiments, and pre-merge frameworks for AI-generated code. Ten years of production engineering behind it. Summarize what he builds, how he works, and why senior engineers, AI builders, and founders might follow his work: https://jitangupta.com/",
 );
 
 const statusLabel: Record<string, string> = {
@@ -34,7 +34,7 @@ const csYears: Record<string, string> = {
 
 const csBriefs: Record<string, string> = {
   "probabilistic-deployment-orchestration":
-    "A working RAG-based POC that turns 2 hours of tenant upgrade planning into 10 minutes. Modeled annual savings: ~$17K.",
+    "A working RAG-based POC, built in my homelab on data I modeled from a real release-planning problem: 2 hours of tenant upgrade planning down to 10 minutes. Modeled annual savings: ~$17K.",
   "multi-tenant-aks-migration":
     "Multi-tenant Kubernetes migration, version lock-in solved. Today I'd automate the tenant-by-tenant validation with AI. Back then we did it manually.",
   "university-credit-system-migration":
@@ -243,11 +243,11 @@ const homepageCaseStudies = caseStudies
           </div>
 
           <h1 class="display">
-            I build Cloud Infrastructure and developer tools with AI, in&nbsp;public.
+            I build AI agents, MCP servers, and developer tools, in&nbsp;public.
           </h1>
 
           <p class="lede">
-            Ten years shipping production software. Now building at the AI layer: MCP servers, agent workflows, and the small tools that make AI tools actually useful to engineers. Open source. In production.
+            Ten years shipping production software. Now applied AI engineering: agent workflows, MCP servers, and the small tools that make AI actually useful to engineers. Open source. In production.
           </p>
 
           <div class="cta-row">
@@ -271,7 +271,7 @@ const homepageCaseStudies = caseStudies
         </div>
         <div class="pillar">
           <span class="k">Current</span>
-          <span class="v">MCP servers, Claude Code workflows, agent boilerplates. Shipping weekly.</span>
+          <span class="v">MCP servers, agent workflows, RAG experiments in the homelab. Shipping weekly.</span>
         </div>
         <div class="pillar">
           <span class="k">Operating mode</span>
@@ -477,7 +477,7 @@ const homepageCaseStudies = caseStudies
           <h2 class="h2" style="margin-top:18px;">Production work before the AI layer.</h2>
         </div>
         <p class="lede">
-          The boring depth. Identity migrations, multi-tenant Kubernetes, legacy modernization — plus a working AI release-orchestration POC. That's the systems work behind knowing when AI helps and when it doesn't.
+          The boring depth. Identity migrations, multi-tenant Kubernetes, legacy modernization — plus a RAG release-orchestration POC, rebuilt in my homelab on modeled data. That's the systems work behind knowing when AI helps and when it doesn't.
         </p>
       </div>
 

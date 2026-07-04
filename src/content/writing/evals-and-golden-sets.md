@@ -21,7 +21,7 @@ faq:
 
 ## Why evals exist at all
 
-LLM systems fail silently. You change one line in a prompt to fix case A, and cases B and C quietly break. No compiler error, no stack trace, the output still *looks* plausible. You find out three weeks later, usually from a user.
+LLM systems fail silently. You change one line in a prompt to fix case A, and cases B and C quietly break. Nothing throws a compiler error or a stack trace. The output still *looks* plausible. You find out three weeks later, usually from a user.
 
 Traditional code has unit tests. Prompts without evals have vibes.
 
@@ -33,7 +33,7 @@ Improvement and regression-catching. Both jobs matter. Most people only think ab
 
 ## The golden set
 
-A golden set is **not just test inputs**. It's pairs:
+A golden set is a set of pairs:
 
 ```
 (fixed input, your definition of correct/good for that input)
@@ -52,17 +52,17 @@ Two concrete golden sets from my own builds:
 - **LinkedIn writing engine** — golden set is 14 of my existing posts plus my definition of what makes them work, hand-ranked into TOP, MIDDLE, and BOTTOM buckets. More on this one below, it's the deepest example I have.
 - **"Boring code" skill** (keep generated code simple, obvious, junior-readable) — golden set is ~5 coding tasks, each paired with what boring code looks like for that task: plain function, no clever one-liners, obvious variable names, no unnecessary abstraction.
 
-Same structure, completely different answer keys. That's the point.
+Same structure both times, completely different answer keys. The structure is what carries over from project to project.
 
 ## The eval loop: Run → Grade → Decide
 
-An eval is not the golden set, and it's not the grader. It's the whole repeatable loop.
+An eval is bigger than the golden set or the grader alone. It's the whole repeatable loop.
 
 ![Eval loop: run the system on fixed inputs, grade each output against its definition, aggregate and compare against previous scores, decide keep or revert, feed back into the prompt or model](/writing/evals-run-grade-decide-loop.png)
 
 **1. Run.** Fixed inputs go through the thing under test, a prompt, a model, an agent, a toolset. Outputs come out. Note: the thing under test can be any of these. Swap the model and re-run; swap the prompt and re-run; the harness doesn't care.
 
-**2. Grade.** Each output is scored *individually*, paired with its own answer key from the golden set. The grader is not necessarily an LLM, it's a code check OR an LLM judge (or both). Line counts, banned-phrase regexes, and unit tests are graders too, and they're cheaper and more reliable than a judge.
+**2. Grade.** Each output is scored *individually*, paired with its own answer key from the golden set. The grader doesn't have to be an LLM. A code check counts, and so does an LLM judge, or both together. Line counts, banned-phrase regexes, and unit tests are graders too, and they're cheaper and more reliable than a judge.
 
 **3. Aggregate + Compare + Decide.** Per-output scores collapse into one number (average, pass rate). That number gets compared against previous runs:
 
@@ -126,7 +126,7 @@ Building it, and living with it through a judge calibration cycle, taught me thr
 
 **The label is judgment, not metrics.** Engagement is recorded but explicitly demoted to a tiebreaker between adjacent buckets. The table proves why this matters: the highest engagement-rate post in the whole set, prompt vs. context vs. harness engineering at 4.9%, is only MIDDLE, while the TOP anchor, API gateway vs. application gateway, runs at just 1.1%. If engagement rate had been the label, the ranking would invert. Raw metrics and taste disagree, and the golden set exists to encode the taste.
 
-**The one-line reasons are diagnoses, not descriptions.** They name the causal failure or success: "image is clear, but the message in image is not easy to understand" (AI agent evals, BOTTOM), "people want to remember it hence bookmarked, curious topic" (API gateway vs. application gateway, TOP), "lacks depth and actionable insights that adds value" (loop engineering, BOTTOM). These lines later become the judge's training signal, not just a note to myself.
+**The one-line reasons are diagnoses, not descriptions.** They name the causal failure or success: "image is clear, but the message in image is not easy to understand" (AI agent evals, BOTTOM), "people want to remember it hence bookmarked, curious topic" (API gateway vs. application gateway, TOP), "lacks depth and actionable insights that adds value" (loop engineering, BOTTOM). These lines start as notes to myself, then later become the judge's training signal.
 
 **Near-duplicate pairs teach granularity.** The table has three posts on essentially the same topic, an AKS observability stack: the Azure-native version and the open-source version both land MIDDLE with the identical reason, "showcases observability stack, advance topic." The hybrid version lands TOP, and its reason differs by exactly one clause: "better diagram." Same topic, same depth, one variable changed, one bucket jump. That single-variable contrast is worth more to a judge than ten unrelated examples, because it isolates what actually moved a post between buckets.
 
@@ -134,7 +134,7 @@ Building it, and living with it through a judge calibration cycle, taught me thr
 
 These are the non-negotiables the system runs on, roughly in order of importance.
 
-**Author, judge, and blinding, enforced mechanically, not by instruction.** Claude Code writes the caption and picks the media; Codex runs the judge. The author model never scores its own drafts, this is the same failure mode named in the FAQ above, "a model agreeing with itself," except here it's stopped at the architecture level, not by asking the model to be objective. The judge never sees `labels.md` either. A small script reads the hand-filled labels, constructs only cross-bucket pairs (a TOP vs. TOP pair carries no agreement signal, so it's invalid by rule and gets replaced), and passes the judge nothing but folder names. The session running the evaluation cannot leak a bucket it was never shown.
+**Author, judge, and blinding, enforced mechanically.** Claude Code writes the caption and picks the media; Codex runs the judge. The author model never scores its own drafts, this is the same failure mode named in the FAQ above, "a model agreeing with itself," except here the pipeline enforces it, before either model gets a chance to grade its own work. The judge never sees `labels.md` either. A small script reads the hand-filled labels, constructs only cross-bucket pairs (a TOP vs. TOP pair carries no agreement signal, so it's invalid by rule and gets replaced), and passes the judge nothing but folder names. The session running the evaluation cannot leak a bucket it was never shown.
 
 ![Blind judging pipeline: the author model drafts content, a blinding script strips labels.md down to folder names and cross-bucket pairs, and a separate judge model scores the pair with no visibility into the original hand-labeled buckets](/writing/evals-blind-judging-pipeline.png)
 
@@ -142,7 +142,7 @@ These are the non-negotiables the system runs on, roughly in order of importance
 2. **Judge change control.** Any edit to the judge prompt, however small, invalidates the freeze and re-triggers the full agreement eval before that judge touches a real draft. "Looks small" is not an exemption.
 3. **Anchors are excluded from the math.** Judge v3 embeds four labeled posts directly in the prompt as calibration examples. Those four are banned from every agreement measurement, because you cannot test a judge on its own training examples. Only held-out posts count.
 4. **Four pass thresholds, all required before freeze:** at least 80% pairwise agreement with the hand-labeled buckets; at least 6 of 8 scoring dimensions must clear an absolute sanity floor; at most 3 of 15 verdicts may flip when the A/B slots are swapped (position bias); no dimension may swing more than 2 points across 3 repeated runs of the same post (consistency).
-5. **Disagreements are adjudicated in both directions.** Every judge-vs-operator disagreement gets one line stating whether the rubric was wrong or the original label was wrong. The protocol forbids defaulting to blaming the rubric, so the golden set itself can be corrected, not just the judge.
+5. **Disagreements are adjudicated in both directions.** Every judge-vs-operator disagreement gets one line stating whether the rubric was wrong or the original label was wrong. The protocol forbids defaulting to blaming the rubric. The golden set stays just as open to correction as the judge does.
 6. **Engagement writes back.** Seven or more days after posting, real performance is recorded and correlated against the judge's score, closing the loop between predicted and actual quality.
 
 ### Judge calibration: v1 to v3, and a named failure mode
@@ -165,9 +165,9 @@ Two `eval.json` files from this system show what author/judge separation buys in
 
 For the eval-stages post itself, the Codex judge placed its own candidates at MIDDLE, with the reason that the media had "too many boxes and arrows to match the TOP anchor's instant contrast." A self-judging author would not write that sentence about its own diagram. It takes an evaluator with no stake in the draft to say the visual is the problem.
 
-For the golden-set-by-hand post, both candidates landed at TOP, and the pairwise verdict picked the more focused candidate over the more instructional one, noting that the loser "widened into a less target-specific example." Both files also record that the A/B order was randomized and carried no signal, the position-bias rule from the pass thresholds, showing up inside every individual verdict, not just the aggregate score.
+For the golden-set-by-hand post, both candidates landed at TOP, and the pairwise verdict picked the more focused candidate over the more instructional one, noting that the loser "widened into a less target-specific example." Both files also record that the A/B order was randomized and carried no signal, the position-bias rule from the pass thresholds, visible at the level of a single verdict, well before it ever shows up in an aggregate score.
 
-One more thing worth naming: the golden set does double duty here. It's the ground truth the content engine writes toward, and it's the calibration set that tells you whether the judge grading that content can be trusted. That's the actual answer to "who evals the judge": not a bigger model, a smaller, hand-checked set you're honest about disagreeing with.
+The golden set is doing double duty here. It's the ground truth the content engine writes toward, and separately, it's the calibration set that tells you whether the judge grading that content can be trusted. So "who evals the judge" turns out to have a small, unglamorous answer: a hand-checked set you're willing to argue with, held by someone willing to say the judge got it wrong.
 
 ## What can be evaled
 
@@ -177,7 +177,7 @@ Anything with a definable input → output boundary. In an agentic solution that
 
 **Tool.** Two distinct evals people conflate. First, the tool itself: does `search_docs(query)` return the right docs? Plain unit testing, often no LLM. Second, the interesting one, **tool selection**: given a task, does the agent pick the right tool with the right arguments? Golden set: task → expected tool call(s). Grader: code check on tool name and args. Wrong tool choice is a top agent failure mode, which makes this one of the highest-value evals.
 
-**Single agent.** A new distinction appears: **outcome vs. trajectory**. Outcome: did the final state end up correct? Trajectory: was the *path* sensible, right tools, right order, no loops, no wasted calls? Trajectory golden sets include an expected/acceptable step sequence, not just a final answer.
+**Single agent.** A new distinction appears: **outcome vs. trajectory**. Outcome: did the final state end up correct? Trajectory: was the *path* sensible, did it reach for the right tools in the right order without looping or burning wasted calls? Trajectory golden sets include an expected or acceptable step sequence, beyond just a final answer.
 
 **Multi-agent / agentic system.** End-to-end evals (whole task in, final result judged) plus per-agent component evals. The operating rule: **end-to-end evals detect, component evals diagnose.** When e2e drops from 80% to 65%, layer scores tell you which component broke. Without them, a multi-agent failure is undebuggable.
 
