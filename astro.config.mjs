@@ -10,7 +10,12 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://jitangupta.com',
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/promptmate/sorry-to-see-you'),
+    }),
+  ],
 
   redirects: {
     '/article': '/writing',
