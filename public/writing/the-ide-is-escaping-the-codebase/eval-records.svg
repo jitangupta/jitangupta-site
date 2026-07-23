@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title description">
+  <title id="title">Two hand-labeled evaluation records</title>
+  <desc id="description">Each evaluation record connects a job description and generated resume to a human verdict with a written reason. The first rejects an invented production claim. The second accepts an authentic strengthening of leadership experience.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      .header { font: 500 16px 'Geist', 'Segoe UI', Arial, sans-serif; letter-spacing: .1em; }
+      .node { font: 500 21px 'Geist', 'Segoe UI', Arial, sans-serif; }
+      .copy { font: 400 19px 'Geist', 'Segoe UI', Arial, sans-serif; }
+      .status { font: 500 15px 'Geist', 'Segoe UI', Arial, sans-serif; letter-spacing: .08em; }
+      .index { font: 500 15px 'Geist Mono', 'SFMono-Regular', Consolas, monospace; letter-spacing: .06em; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" fill="#F8FAFC" />
+
+  <text x="88" y="73" class="header" fill="#64748B">FIXED INPUT + SYSTEM OUTPUT</text>
+  <text x="538" y="73" class="header" fill="#64748B">HUMAN JUDGMENT + WRITTEN RATIONALE</text>
+
+  <line x1="70" y1="96" x2="1130" y2="96" stroke="#CBD5E1" stroke-width="2" />
+
+  <g>
+    <text x="76" y="151" class="index" fill="#A84D2C">CASE 01</text>
+
+    <rect x="76" y="178" width="175" height="64" rx="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <text x="163.5" y="217" class="node" fill="#1E293B" text-anchor="middle">JD file</text>
+
+    <text x="270" y="218" class="node" fill="#94A3B8">+</text>
+
+    <rect x="303" y="178" width="194" height="64" rx="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <text x="400" y="217" class="node" fill="#1E293B" text-anchor="middle">Generated resume</text>
+
+    <path d="M 497 210 H 548" fill="none" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)" />
+
+    <rect x="558" y="137" width="572" height="147" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="582" y="160" width="170" height="42" rx="21" fill="#FFF1EA" stroke="#E7A58D" stroke-width="2" />
+    <text x="667" y="186" class="status" fill="#A84D2C" text-anchor="middle">UNTRUE · REJECT</text>
+    <text x="582" y="230" class="copy" fill="#1E293B">RAG-based proof of concept was converted into</text>
+    <text x="582" y="257" class="copy" fill="#1E293B">production experience to meet the requirement.</text>
+  </g>
+
+  <line x1="70" y1="338" x2="1130" y2="338" stroke="#CBD5E1" stroke-width="2" />
+
+  <g>
+    <text x="76" y="393" class="index" fill="#0E7490">CASE 02</text>
+
+    <rect x="76" y="420" width="175" height="64" rx="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <text x="163.5" y="459" class="node" fill="#1E293B" text-anchor="middle">JD file</text>
+
+    <text x="270" y="460" class="node" fill="#94A3B8">+</text>
+
+    <rect x="303" y="420" width="194" height="64" rx="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <text x="400" y="459" class="node" fill="#1E293B" text-anchor="middle">Generated resume</text>
+
+    <path d="M 497 452 H 548" fill="none" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)" />
+
+    <rect x="558" y="379" width="572" height="147" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect x="582" y="402" width="218" height="42" rx="21" fill="#ECFEFF" stroke="#67A8B8" stroke-width="2" />
+    <text x="691" y="428" class="status" fill="#0E7490" text-anchor="middle">AUTHENTIC · KEEP</text>
+    <text x="582" y="472" class="copy" fill="#1E293B">Strengthening the leadership shown in the migration</text>
+    <text x="582" y="499" class="copy" fill="#1E293B">project is real, earned, and relevant.</text>
+  </g>
+
+  <line x1="70" y1="580" x2="1130" y2="580" stroke="#CBD5E1" stroke-width="2" />
+
+  <g>
+    <rect x="128" y="622" width="164" height="52" rx="26" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <text x="210" y="655" class="status" fill="#64748B" text-anchor="middle">FIXED INPUT</text>
+    <path d="M 292 648 H 392" fill="none" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)" />
+
+    <rect x="402" y="622" width="178" height="52" rx="26" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <text x="491" y="655" class="status" fill="#64748B" text-anchor="middle">SYSTEM OUTPUT</text>
+    <path d="M 580 648 H 680" fill="none" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)" />
+
+    <rect x="690" y="622" width="382" height="52" rx="26" fill="#ECFEFF" stroke="#67A8B8" stroke-width="2" />
+    <text x="881" y="655" class="status" fill="#0E7490" text-anchor="middle">HUMAN VERDICT + REASON</text>
+  </g>
+</svg>
