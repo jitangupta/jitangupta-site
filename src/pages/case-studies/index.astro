@@ -40,6 +40,18 @@ const csMeta: Record<string, CsMeta> = {
     ],
     lesson: "We did tenant-by-tenant validation manually. Today I'd put an agent on it — but only with the 5-Check between the agent's signal and a green light to advance.",
   },
+  "regional-observability-hubs-aks": {
+    year: "2026",
+    domain: "Observability",
+    tags: ["AKS", "Mimir", "Loki", "Data residency"],
+    metrics: [
+      { k: "Weekly prod alerts", v: "Down 90%+" },
+      { k: "Hubs", v: "1 per region" },
+      { k: "Retention", v: "30 days" },
+      { k: "In production", v: "2026" },
+    ],
+    lesson: "Decide what's worth shipping before you size storage. Dropping useless logs at the edge is cheaper than storing and indexing them.",
+  },
   "university-credit-system-migration": {
     year: "2021 — 2024",
     domain: "Higher ed",

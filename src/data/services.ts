@@ -45,9 +45,9 @@ export const services: Service[] = [
     ],
     firstStep: "Starts with the alerts you get now, and which ones anyone acts on.",
     proof: {
-      text: "On a 400+ tenant platform, I cut weekly production alert messages from about 270 to under 25. The case study covers the metrics and logging stack that platform runs on.",
-      linkLabel: "Read the observability section",
-      href: "/case-studies/multi-tenant-aks-migration/#observability-seeing-inside-the-multi-version-system",
+      text: "On a 400+ tenant platform, I cut weekly production alert messages from about 270 to under 25. The case study covers the design decisions behind it, and what I would change.",
+      linkLabel: "Read the observability case study",
+      href: "/case-studies/regional-observability-hubs-aks/",
     },
   },
   {
