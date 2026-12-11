@@ -18,15 +18,15 @@ interface CsMeta {
 const csMeta: Record<string, CsMeta> = {
   "probabilistic-deployment-orchestration": {
     year: "2025",
-    domain: "Multi-tenant SaaS",
+    domain: "Homelab POC",
     tags: ["Probabilistic models", "Release engineering", "Multi-tenant", ".NET / Azure"],
     metrics: [
       { k: "Status", v: "Working POC" },
-      { k: "Planning time", v: "2h → 10min" },
-      { k: "Modeled savings", v: "~$17K/yr" },
+      { k: "Planning time (design)", v: "2h → 10min" },
+      { k: "Modeled savings", v: "~$5K/yr" },
       { k: "Tenants modeled", v: "400+" },
     ],
-    lesson: "The hardest part isn't the model. It's getting on-call engineers to trust a probability score at 3am. That trust gap is exactly what AI-assisted dev is wrestling with today — and driving adoption is this POC's next phase.",
+    lesson: "The hardest part isn't the model. It's whether an on-call engineer would trust a probability score at 3am. That trust gap is exactly what AI-assisted dev is wrestling with today, and this POC hasn't had to cross it yet.",
   },
   "multi-tenant-aks-migration": {
     year: "2025 — Present",

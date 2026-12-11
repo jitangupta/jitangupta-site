@@ -22,7 +22,7 @@
   <rect x="100" y="230" width="500" height="80" rx="10" fill="#ffebee" stroke="#d32f2f" stroke-width="2"/>
   <text x="350" y="255" font-size="16" font-weight="bold" text-anchor="middle" fill="#d32f2f">Step 2: Guesswork Decision</text>
   <text x="350" y="278" font-size="13" text-anchor="middle" fill="#555">Binary logic: "Does tenant use Feature X?"</text>
-  <text x="350" y="298" font-size="13" text-anchor="middle" fill="#555">Accuracy: ~60% (educated guess)</text>
+  <text x="350" y="298" font-size="13" text-anchor="middle" fill="#555">Accuracy: educated guesswork</text>
   
   <!-- Before: Step 3 -->
   <rect x="100" y="330" width="500" height="80" rx="10" fill="#ffebee" stroke="#d32f2f" stroke-width="2"/>
@@ -33,9 +33,9 @@
   <!-- Before: Result -->
   <rect x="100" y="430" width="500" height="120" rx="10" fill="#ffcdd2" stroke="#c62828" stroke-width="3"/>
   <text x="350" y="460" font-size="18" font-weight="bold" text-anchor="middle" fill="#c62828">❌ RESULT: High Risk, Low Efficiency</text>
-  <text x="350" y="485" font-size="14" text-anchor="middle" fill="#555">• 10% incident rate (40 incidents/year)</text>
+  <text x="350" y="485" font-size="14" text-anchor="middle" fill="#555">• 10% incident rate (1.5 incidents/year)</text>
   <text x="350" y="505" font-size="14" text-anchor="middle" fill="#555">• 70% of upgrades unnecessary</text>
-  <text x="350" y="525" font-size="14" text-anchor="middle" fill="#555">• 100+ hours wasted on planning annually</text>
+  <text x="350" y="525" font-size="14" text-anchor="middle" fill="#555">• 30 hours of planning time annually</text>
   
   <!-- AFTER Section -->
   <text x="1050" y="100" font-size="24" font-weight="bold" text-anchor="middle" fill="#2e7d32">
@@ -63,13 +63,13 @@
   <!-- After: Result -->
   <rect x="800" y="430" width="500" height="120" rx="10" fill="#c8e6c9" stroke="#1b5e20" stroke-width="3"/>
   <text x="1050" y="460" font-size="18" font-weight="bold" text-anchor="middle" fill="#1b5e20">✅ RESULT: Low Risk, High Efficiency</text>
-  <text x="1050" y="485" font-size="14" text-anchor="middle" fill="#555">• 5% incident rate (20 incidents/year)</text>
+  <text x="1050" y="485" font-size="14" text-anchor="middle" fill="#555">• 5% incident rate (0.75 incidents/year)</text>
   <text x="1050" y="505" font-size="14" text-anchor="middle" fill="#555">• Only affected tenants upgraded</text>
-  <text x="1050" y="525" font-size="14" text-anchor="middle" fill="#555">• 8 hours planning time annually</text>
+  <text x="1050" y="525" font-size="14" text-anchor="middle" fill="#555">• 2.5 hours planning time annually</text>
   
   <!-- Bottom ROI Summary -->
   <rect x="100" y="560" width="1200" height="30" rx="5" fill="#fff3e0" stroke="#f57c00" stroke-width="2"/>
   <text x="700" y="582" font-size="16" font-weight="bold" text-anchor="middle" fill="#e65100">
-    💰 Annual Savings: $17,025 (92 hours saved + 20 incidents prevented) | 50% risk reduction
+    💰 Modeled annual savings: ~$5,100 (27.5 hours + 0.75 incidents) | incident rate 10% to 5%
   </text>
 </svg>

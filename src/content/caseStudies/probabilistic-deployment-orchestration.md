@@ -9,7 +9,7 @@ articleTag: "AI & DevOps"
 stats:
   - percentage: "92%"
     description: "Designed reduction in planning time (2 hours → 10 minutes)"
-  - percentage: "~$17K"
+  - percentage: "~$5K"
     description: "Modeled annual savings for a 400-tenant platform"
   - percentage: "100%"
     description: "Automated impact analysis in the POC"
@@ -19,23 +19,23 @@ robots: "index, follow"
 ogType: "article"
 canonicalUrl: "https://jitangupta.com/case-studies/probabilistic-deployment-orchestration/"
 fitCheck: true
-fitFacts: "Working POC of AI-assisted release planning for multi-tenant SaaS, built with .NET, Azure OpenAI, Qdrant, GPT-4, Helm and ArgoCD. Designed to cut upgrade planning from about 2 hours to 10 minutes. Savings of about $17K a year for 400 tenants are modeled, not measured. Not yet in production."
+fitFacts: "Working POC of AI-assisted release planning for multi-tenant SaaS, built with .NET, Azure OpenAI, Qdrant, GPT-4, Helm and ArgoCD. Designed to cut upgrade planning from about 2 hours to 10 minutes. Built at home on modeled data. Savings of about $5K a year for 400 tenants are modeled, not measured. Not in production."
 aiBridge: "A working RAG-based POC that turns 2 hours of tenant upgrade planning into 10 minutes. Probabilistic models recommending deployment decisions."
 ---
 
-## The $50K Weekend: When Force Upgrades Go Wrong
+## The Weekend Everyone Dreads
 
-It's Saturday morning. Your deployment pipeline kicks off an upgrade across 400 tenants in the US-East region. Fourteen microservices roll out sequentially. By Sunday evening, your on-call team is drowning in escalations: three key accounts are down, billing is broken, and you're facing 28 engineer-hours of rollbacks across all services.
+Picture this scenario. It's Saturday morning. Your deployment pipeline kicks off an upgrade across 400 tenants in the US-East region. Fourteen microservices roll out sequentially. By Sunday evening, your on-call team is drowning in escalations: three key accounts are down, billing is broken, and you're facing 28 engineer-hours of rollbacks across all services.
 
 The worst part? Only 8 of those 400 tenants actually needed this upgrade. The other 392 were running perfectly fine on the previous version.
 
-This isn't a hypothetical. This is the reality of multi-tenant SaaS deployments when you treat 400 unique businesses as a single deployment target.
+That is the risk in multi-tenant SaaS when you treat 400 unique businesses as a single deployment target.
 
 **The question:** Could we have known which tenants to upgrade and which to leave alone?
 
 **The answer:** Yes, with probabilistic reasoning and AI orchestration.
 
-> **Status:** What follows is a working end-to-end POC — the RAG pipeline, reasoning engine, and GitOps integration all run. It is not yet adopted in production, and all savings figures below are modeled, not measured.
+> **Status:** What follows is a working end-to-end POC that I built in my homelab, on data I modeled from a real release-planning problem. The RAG pipeline, reasoning engine and GitOps integration all run. It is not used in production, and the planning times and savings below are design targets and models, not measurements.
 
 ---
 
@@ -43,7 +43,7 @@ This isn't a hypothetical. This is the reality of multi-tenant SaaS deployments 
 
 Multi-tenant SaaS platforms face an impossible dilemma:
 
-- **Deploy aggressively:** Ship weekly hotfixes to fix bugs fast → Risk breaking stable tenants who don't need the fix
+- **Deploy aggressively:** Ship hotfixes quickly to fix bugs → Risk breaking stable tenants who don't need the fix
 - **Deploy conservatively:** Test exhaustively, upgrade only when certain → Miss SLA commitments, accumulate tech debt
 
 The traditional deployment model (force upgrade all tenants in a region) treats tenants as identical when they're anything but:
@@ -65,7 +65,7 @@ The alternative (manually deciding which tenants to upgrade) requires a product 
 5. Argue with DevOps about the deployment schedule
 
 **Time cost:** 2 hours per release  
-**Accuracy:** ~60% (educated guessing)  
+**Accuracy:** Educated guessing  
 **Scalability:** Breaks down beyond 100 tenants
 
 ### The Missing Piece: Per-Tenant Risk Assessment
@@ -378,37 +378,36 @@ private string BuildImpactAnalysis(TenantProfile tenant, ReleaseContext releaseC
 ### Current State (Force Upgrade Model)
 
 **Annual Release Cadence:**
-- 4 major releases per quarter = 4 releases
-- 1-2 hotfixes per week = 50-100 hotfixes
-- **Total: ~50 deployments per year**
+- 1 release per quarter = 4 releases
+- Hotfixes for specific services ship as part of the release they patch
+- **Total: 10-15 deployments per year including hotfixes, rarely as many as 20.** The model uses 15.
 
 **Cost per Deployment:**
 - Manual release planning: 2 hours × $100/hour = $200
 - Incident rate: 10% of deployments cause rollback
 - Rollback cost: 14 services × 1.5 hours × $150/hour = $3,150 per incident
-- **Annual cost: $200 × 50 + $3,150 × 5 = $10,000 + $15,750 = $25,750**
+- **Annual cost: $200 × 15 + $3,150 × 1.5 = $3,000 + $4,725 = $7,725**
 
 ### With AI Orchestration
 
 **Time Savings (designed):**
 - Release planning: 2 hours → 10 minutes = 1.83 hours saved per release
-- **Modeled annual savings: 1.83 hours × 50 releases × $100/hour = $9,150**
+- **Modeled annual savings: 1.83 hours × 15 deployments × $100/hour = ~$2,750**
 
 **Risk Reduction (projected):**
 - 70% of tenants can SKIP non-critical upgrades
 - Fewer unnecessary deployments = lower incident rate (10% → 5%)
-- Incidents avoided: 5 → 2.5 per year
-- **Modeled annual savings: 2.5 incidents × $3,150 = $7,875**
+- Incidents: 1.5 → 0.75 per year
+- **Modeled annual savings: 0.75 incidents × $3,150 = ~$2,360**
 
 **Modeled Annual ROI:**
-- Projected direct savings: $9,150 + $7,875 = **~$17,025**
+- Projected direct savings: $2,750 + $2,360 = **~$5,100**
 - Indirect benefits:
   - Faster time-to-market (no 2-hour planning bottleneck)
   - Improved tenant satisfaction (fewer disruptive upgrades)
   - Reduced on-call burden (fewer weekend incidents)
 
-**For a 400-tenant platform: ~$17K+ in modeled annual savings**  
-**For a 1,000-tenant platform: ~$40K+ in modeled annual savings**
+**For a 400-tenant platform: ~$5K in modeled annual savings.** At this release volume the money is modest. The bigger case is fewer disruptive upgrades.
 
 ---
 
@@ -551,7 +550,7 @@ Instead of generic release notes, generate personalized summaries:
 - **It's adaptable** - Works for any multi-tenant SaaS with structured release data
 
 ### For Decision Makers:
-- **ROI is modeled** - ~$17K+ projected annual savings for 400-tenant platforms
+- **ROI is modeled** - ~$5K projected annual savings for a 400-tenant platform
 - **Risk reduction by design** - Fewer incidents, fewer rollbacks, better tenant satisfaction
 - **Time savings by design** - 2 hours → 10 minutes per release planning cycle
 - **Scale is built in** - The approach works for 100 tenants or 10,000 tenants
@@ -564,7 +563,7 @@ Instead of generic release notes, generate personalized summaries:
 
 ### Where It Stands
 
-Currently a working POC; driving adoption is the next phase. The build is real — the RAG pipeline, the probabilistic reasoning engine, and the GitOps integration all run end-to-end. What's left is the organizational work: earning the trust of the people who own the deploy button.
+A working POC, not in production. The build is real: the RAG pipeline, the probabilistic reasoning engine and the GitOps integration all run end-to-end on modeled data. What is still unproven is how well its recommendations hold up against real releases.
 
 ---
 
