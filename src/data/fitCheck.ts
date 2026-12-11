@@ -19,11 +19,11 @@ const assistants: Assistant[] = [
 const MAX_URL_LENGTH = 2000;
 
 export const homePrompt =
-  "I'm considering Jitan Gupta (jitangupta.com) for contract work on cloud, Kubernetes or AI platforms, or for a full-time role. " +
+  "I'm considering Jitan Gupta (jitangupta.com) for help with cloud, Kubernetes or AI platforms. " +
   `Read his case studies at ${new URL("case-studies/", SITE_URL).href}. ` +
   "Context if you can't open links: 11 years in software, Kubernetes and AKS multi-tenant SaaS (400+ tenants migrated), " +
   "migration to a custom-built version of ASP.NET Identity (50K+ daily logins), and current work on AI agents and MCP servers. " +
-  "First ask me what I'm solving, my stack, and whether this is a hire or a contract. " +
+  "First ask me what I'm solving, my stack, and what a good result looks like. " +
   "Then tell me where he matches, where he doesn't, and 3 questions I should ask him.";
 
 export const buildCaseStudyPrompt = (url: string, facts: string): string =>

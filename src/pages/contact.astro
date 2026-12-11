@@ -1,10 +1,9 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { AVAILABILITY } from "../consts";
 
 const title = "Contact — Jitan Gupta";
-const description = "Contract work on Kubernetes, cloud and AI platforms. Also full-time roles, speaking, podcasts and collaboration.";
+const description = "Tell me about your Kubernetes, observability or AI platform work. Also speaking, podcasts and collaboration.";
 ---
 
 <!doctype html>
@@ -355,12 +354,7 @@ const description = "Contract work on Kubernetes, cloud and AI platforms. Also f
             If it's serious, I'll respond.
           </h1>
           <p class="lede">
-            Contract work on Kubernetes, cloud and AI platforms comes first. Full-time roles, speaking, podcasts and collaboration are welcome too. I read everything and reply to the things worth replying to. Best path is to tell me clearly what you're working on and what you need.
-          </p>
-
-          <p class="body" style="margin-top: 24px; display: flex; gap: 10px; align-items: baseline;">
-            <span style="display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0;"></span>
-            <span>{AVAILABILITY}</span>
+            Write to me about Kubernetes, observability and AI platforms. Speaking, podcasts and collaboration are welcome too. I read everything and reply to the things worth replying to. Best path is to tell me clearly what you're working on and what you need.
           </p>
 
           <div class="channels">
@@ -414,7 +408,7 @@ const description = "Contract work on Kubernetes, cloud and AI platforms. Also f
               <span class="eyebrow">I respond to</span>
               <h2 class="h2" style="margin-top: 14px;">Worth your message.</h2>
               <ul style="margin-top: 24px;">
-                <li><span><strong style="color:var(--ink);font-weight:500;">Contract and project work</strong> on Kubernetes migrations, observability, or AI on your own platform.</span></li>
+                <li><span><strong style="color:var(--ink);font-weight:500;">Platform work</strong> on Kubernetes migrations, observability, or AI on your own platform.</span></li>
                 <li><span><strong style="color:var(--ink);font-weight:500;">Speaking invites</strong> at serious AI-builder events, technical workshops, and conferences with a practitioner audience.</span></li>
                 <li><span><strong style="color:var(--ink);font-weight:500;">Podcast bookings</strong> on AI tooling, MCP, agent architectures, or AI-assisted dev workflows.</span></li>
                 <li><span><strong style="color:var(--ink);font-weight:500;">Collaboration</strong> with founders and senior engineers shipping serious AI infrastructure or developer tooling.</span></li>
@@ -428,7 +422,7 @@ const description = "Contract work on Kubernetes, cloud and AI platforms. Also f
               <ul class="not" style="margin-top: 24px;">
                 <li><span>Cold sales pitches, lead-gen, SEO link exchanges, agency outreach.</span></li>
                 <li><span>"Quick call to pick your brain" — try a specific question instead.</span></li>
-                <li><span>Generic "we're looking for a content creator" partnerships.</span></li>
+                <li><span>Generic content creator partnerships.</span></li>
                 <li><span>Beginner Claude Code support — the channel and the GitHub repos answer most of it.</span></li>
                 <li><span>Anything that could be solved by reading a README.</span></li>
               </ul>
@@ -444,7 +438,7 @@ const description = "Contract work on Kubernetes, cloud and AI platforms. Also f
               <span class="eyebrow">Or</span>
               <h2 class="h2" style="margin-top: 18px;">Send a message.</h2>
             </div>
-            <p class="lede">Be specific. Tell me what you're working on and what you'd like from me. Replies usually come within a few days.</p>
+            <p class="lede">Be specific. Tell me what you're working on and what you'd like from me. Replies usually come within two working days.</p>
           </div>
 
           <form class="form-grid reveal" action="https://formspree.io/f/mvzbolpn" method="POST">
@@ -463,8 +457,7 @@ const description = "Contract work on Kubernetes, cloud and AI platforms. Also f
             <div class="field">
               <label for="kind">Kind of message</label>
               <select id="kind" name="kind">
-                <option>Contract / project work</option>
-                <option>Full-time role / hiring</option>
+                <option>Platform project</option>
                 <option>Speaking / event invite</option>
                 <option>Podcast / interview</option>
                 <option>Collaboration</option>

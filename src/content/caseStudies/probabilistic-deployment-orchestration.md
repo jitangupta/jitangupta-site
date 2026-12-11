@@ -571,9 +571,9 @@ A working POC, not in production. The build is real: the RAG pipeline, the proba
 
 This POC sits at the intersection I care most about: taking LLMs out of the demo phase and wiring them into real operational decisions — with the guardrails, auditability, and skepticism that production systems demand.
 
-If your team is building in this space — applied AI on top of real infrastructure, multi-tenant platforms, deployment intelligence — I'd genuinely enjoy comparing notes. And if you need this kind of work done, on contract or in a full-time role, this case study is a fair sample of how I work: build the thing end-to-end, measure it honestly, and write down what's still unproven.
+If your team is building in this space — applied AI on top of real infrastructure, multi-tenant platforms, deployment intelligence — I'd genuinely enjoy comparing notes. This case study is a fair sample of how I work: build the thing end-to-end, measure it honestly, and write down what's still unproven.
 
-[Get in touch](/contact) — I'm available for contract and project work, and also open to full-time roles, globally remote or relocation with visa sponsorship (EU/Gulf).
+[Get in touch](/contact) and tell me what you're building.
 
 ---
 

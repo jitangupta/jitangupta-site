@@ -2,7 +2,7 @@
 title: "Multi-Tenant Kubernetes Migration: 400+ Tenants, and a Design for Version Lock-In"
 pageTitle: "Zero-Downtime Migration to AKS for 400+ Tenants"
 seoTitle: "Multi-Tenant AKS Migration: 400+ Tenants, Zero Downtime"
-description: "How we moved a 400+ tenant SaaS from Azure VMs to AKS with zero downtime per tenant, and the design for per-tenant versions that comes next."
+description: "How we moved a 400+ tenant SaaS from Azure VMs to AKS with zero downtime per tenant, and a tested design for running a different version per tenant."
 pubDate: "2025-12-02"
 updatedDate: "2026-12-11"
 heroImage: "/images/multi-tenant-app-design.png"
@@ -20,7 +20,7 @@ robots: "index, follow"
 ogType: "article"
 canonicalUrl: "https://jitangupta.com/case-studies/multi-tenant-aks-migration/"
 fitCheck: true
-fitFacts: "Migration of a multi-tenant SaaS to Azure Kubernetes Service (AKS) for 400+ tenants. Helm charts for multi-environment, multi-region deploys; 30-minute tenant onboarding; zero downtime per tenant. Status: migration complete, all 400+ tenants live in production. Per-tenant versioning was proven in a POC with YARP but is not live; production runs an Istio gateway, which is built on Envoy, and tenant-based auth and routing are still pending. AWS and OCI are in QA testing. Observability is Prometheus, Mimir, Loki, Fluent Bit and Grafana."
+fitFacts: "Migration of a multi-tenant SaaS to Azure Kubernetes Service (AKS) for 400+ tenants. Helm charts for multi-environment, multi-region deploys; 30-minute tenant onboarding; zero downtime per tenant. Status: migration complete, all 400+ tenants live in production. Per-tenant versioning is a POC built with YARP and tested in lower environments only. Production ingress is an Istio gateway, which is built on Envoy. Observability is Prometheus, Mimir, Loki, Fluent Bit and Grafana."
 aiBridge: "Today I'd use AI to automate the tenant-by-tenant migration validation. Back then, we did it manually."
 ---
 
@@ -28,7 +28,7 @@ aiBridge: "Today I'd use AI to automate the tenant-by-tenant migration validatio
 
 When your biggest enterprise customer refuses to upgrade because the new release doesn't benefit them, but your infrastructure forces all tenants onto the same version, you're stuck. This is the multi-version multi-tenant problem that every B2B SaaS company with enterprise customers eventually faces.
 
-That problem started this Azure Kubernetes Service (AKS) migration. The migration itself is complete: all 400+ tenants moved from VMs to AKS, and tenant onboarding went from weeks to 30 minutes. Per-tenant versioning, the part that solves the lock-in, is designed and tested but not live yet. This case study covers both, and says which is which.
+That problem started this Azure Kubernetes Service (AKS) migration. The migration itself is complete: all 400+ tenants moved from VMs to AKS, and tenant onboarding went from weeks to 30 minutes. Per-tenant versioning, the part that solves the lock-in, was built as a POC and tested in lower environments. This case study covers both, and says which is which.
 
 **Key Outcomes:**
 - **Scale:** 400+ tenants migrated with zero downtime per tenant
@@ -38,7 +38,7 @@ That problem started this Azure Kubernetes Service (AKS) migration. The migratio
 
 **What's Live:** All 400+ tenants run on AKS in production.
 
-**What's Not Live Yet:** Per-tenant versioning, meaning the tenant-based auth check and routing. We're making the platform cloud-agnostic across Azure, AWS and OCI first, and AWS and OCI are in QA testing now.
+**What's a POC:** Per-tenant versioning, meaning the tenant-based auth check and routing. It was tested in lower environments.
 
 **Plan vs Production:** This was first written while the changes were still on their way to production, so it reads as the plan we made. Where production turned out differently, it says so. The biggest differences: an Istio gateway took the place of App Gateway, AGIC and YARP, and observability runs on Grafana's stack instead of Azure's tools.
 
@@ -202,7 +202,7 @@ public class TenantVersionTransformer : IHttpTransformer
 
 YARP routing is code. If an infrastructure change depends on a code change, it's the wrong implementation. Envoy is driven by configuration, so the same changes are made without writing or redeploying a router.
 
-Istio is built on Envoy, so Envoy already runs in production through the Istio gateway. The tenant-based part, the auth check and routing by tenant, is still pending.
+Istio is built on Envoy, so Envoy already runs in production through the Istio gateway. The tenant auth check and version routing in this case study are from the POC.
 
 ### Decision 3: Why Helm for Tenant Configuration?
 
@@ -285,13 +285,13 @@ tenants:
 - Azure WAF integration for security
 - Azure-native monitoring and diagnostics
 
-**Trade-off We Accepted:** Tighter Azure coupling. That mattered once we went cloud-agnostic: the platform is now going to AWS EKS and Oracle Cloud (OKE), both in QA testing.
+**Trade-off We Accepted:** Tighter Azure coupling. The Istio gateway we use in production isn't tied to one cloud.
 
 ---
 
 ## The Architecture: Two Routing Patterns
 
-> **Status: designed and tested, not live in production.** Per-tenant versioning ran in lower environments only. The routing below is the POC design, built with AGIC and YARP. Production ingress runs on an Istio gateway, and tenant routing will be Envoy configuration.
+> **Status: POC, tested in lower environments only.** The routing below is the POC design, built with AGIC and YARP. Production ingress runs on an Istio gateway.
 
 The architecture uses different routing strategies for tenant UI apps versus backend API services. This hybrid approach optimizes for each workload type.
 
@@ -367,7 +367,7 @@ The router looks up the tenant's version from the tenant API and caches it in me
 
 ## Implementation Reality: How We Got to Production
 
-The migration is complete: all 400+ tenants run on AKS in production. Per-tenant versioning is the one part that isn't live yet. We didn't go straight there. The architecture had to prove itself in lower environments first.
+The migration is complete: all 400+ tenants run on AKS in production. Per-tenant versioning is the one part that is a POC. We didn't go straight there. The architecture had to prove itself in lower environments first.
 
 ### What We Validated in Lower Environments
 
@@ -422,7 +422,7 @@ Before any production tenant moved, the lower environments gave us a way to vali
 - **Better Resource Density:** Multiple tenants share underlying nodes, but isolated at pod level
 - **No Over-Provisioning:** Kubernetes scheduler packs pods efficiently
 
-**Status:** The cost optimizations are still pending, so these savings are expected, not measured.
+**Status:** These savings are expected, not measured.
 
 ### 2. Deployment Speed: Hours to Minutes
 
@@ -441,9 +441,9 @@ Before any production tenant moved, the lower environments gave us a way to vali
 - Rolling update with zero downtime
 - **Total time:** 5-10 minutes
 
-**Planned: Canary Deployments**
+**What Kubernetes Makes Possible: Canary Deployments**
 
-With VMs, it was all-or-nothing. Kubernetes lets us send a small share of traffic to a new version first. We don't use canary releases yet: the main services in production run as they did. We plan to introduce them with the AWS and OCI work.
+With VMs, it was all-or-nothing. Kubernetes lets you send a small share of traffic to a new version first. Canary releases weren't part of this migration.
 
 ### 3. Tenant Onboarding: Weeks to 30 Minutes
 
@@ -469,7 +469,7 @@ With VMs, it was all-or-nothing. Kubernetes lets us send a small share of traffi
 
 ### 4. Blast Radius Control: Version Isolation
 
-> **Status: designed and tested, not live in production.** Per-tenant versioning ran in lower environments only. This is what we saw there.
+> **Status: POC, tested in lower environments only.** This is what we saw there.
 
 **The Test:** We intentionally introduced a null reference exception in v3.2 of the auth-api service.
 
@@ -536,7 +536,7 @@ demodeck-helm-chart/
 ├── values-uat.yaml                # UAT environment overrides
 ├── values-prod.yaml               # Production base config
 ├── values-prod-eastus.yaml        # Region-specific overrides
-├── values-prod-westus.yaml        # (8 production regions total)
+├── values-prod-westus.yaml        # (one file per production region)
 ├── templates/
 │   ├── _helpers.tpl               # Shared template functions
 │   ├── services/
@@ -551,7 +551,7 @@ demodeck-helm-chart/
 └── argocd/
     ├── qa.yaml                    # ArgoCD application for QA
     └── prod/
-        ├── eastus.yaml            # ArgoCD apps for 8 regions
+        ├── eastus.yaml            # One ArgoCD app per region
         └── ...
 ```
 
@@ -580,7 +580,7 @@ helm install demodeck . \
 
 ### Multi-Version Values Structure
 
-> **Status: designed and tested, not live in production.** Per-tenant versioning ran in lower environments only. The chart supports it; production doesn't use it yet.
+> **Status: POC, tested in lower environments only.** This is how the chart supports it.
 
 ```yaml
 versions:        # several versions enabled side by side
@@ -647,7 +647,7 @@ The same Helm chart and GitOps workflow manages all regions with different scale
 
 ## Release and Upgrade Process: Phased Rollout Strategy
 
-> **Status: designed and tested, not live in production.** Per-tenant versioning ran in lower environments only. This is the release process designed for it.
+> **Status: POC, tested in lower environments only.** This is the release process designed for it.
 
 In this design, new releases don't go directly to all tenants. A phased approach balances innovation speed with enterprise stability requirements.
 
@@ -942,7 +942,7 @@ ArgoCD detects the Git change and creates:
 3. **Ingress:** Routes `newcorp.qa.eastus.demodeck.xyz` to service
 
 **What Takes Time:**
-- Pulling container images (~15 minutes for 6GB images)
+- Pulling container images (~15 minutes for images over 5GB)
 - Pod startup and readiness probes (~5 minutes)
 - Ingress propagation (~2 minutes)
 
@@ -1038,14 +1038,14 @@ This is the difference between scaling to 50 tenants vs. 500 tenants with the sa
 
 Multi-version environments add complexity. You need to know which versions are running, how they're performing and where problems occur.
 
-The plan was built on Azure's tools. Production runs on Grafana's stack, which also moves with us to AWS and OCI.
+The plan was built on Azure's tools. Production runs on Grafana's stack, which isn't tied to one cloud.
 
 | Signal | Collected by | Stored in | Viewed in |
 |--------|--------------|-----------|-----------|
 | Metrics | Prometheus (agent mode) | Mimir | Grafana |
 | Logs | Fluent Bit | Loki | Grafana |
 
-Slicing by tenant version was part of the multi-version design, so it waits for per-tenant versioning to go live.
+Slicing by tenant version was part of the multi-version design, so it belongs to the POC.
 
 ---
 
@@ -1081,7 +1081,7 @@ This is the plan as we wrote it in December 2025, before production cutover. The
 
 ### Phase 3: Team Training
 
-**Goal:** Ensure team can operate Kubernetes confidently. Kubernetes isn't VMs, and migrating production with an unprepared team is a recipe for disaster.
+**Goal:** Ensure team can operate Kubernetes confidently. Kubernetes isn't VMs, so training comes before the production migration.
 
 **Training Modules:**
 - Kubernetes fundamentals (pods, services, deployments)
@@ -1110,27 +1110,6 @@ This is the plan as we wrote it in December 2025, before production cutover. The
 - 24/7 on-call during migration windows
 
 **Success Criteria:** All tenants migrated, zero customer-impacting incidents, VM infrastructure decommissioned.
-
-### Ideas for After the Migration
-
-**Multi-Region Failover:**
-- Deploy AKS clusters in secondary region (West Europe)
-- Use Azure Front Door for geo-routing and failover
-- Implement cross-region database replication
-
-**Advanced Autoscaling:**
-- KEDA (Kubernetes Event-Driven Autoscaling) based on queue depth
-- Vertical Pod Autoscaling for right-sizing resources
-- Cluster autoscaling with Karpenter for faster scale-out
-
-**Service Mesh Evaluation** (since done: production uses an Istio gateway):
-- Re-evaluate Istio for mTLS and advanced traffic shaping
-- Compare its observability with what we had planned
-
-**AI-Powered Operations:**
-- Intelligent version upgrade recommendations based on tenant usage patterns
-- Predictive autoscaling based on historical load patterns
-- Anomaly detection for version-specific performance degradation
 
 ---
 
@@ -1234,7 +1213,7 @@ resources:
 
 ### 8. Database-Driven Routing Enables Instant Rollbacks
 
-> **Status: designed and tested, not live in production.** Per-tenant versioning ran in lower environments only. The lesson comes from testing there.
+> **Status: POC, tested in lower environments only.** The lesson comes from testing there.
 
 **The Insight:** Tenant version configuration in the database (not Helm) enables zero-downtime version switches.
 
@@ -1254,7 +1233,7 @@ UPDATE tenants SET version = '3.1' WHERE tenant_id = 'problematic-tenant';
 
 ### 9. Phased Rollouts Protect Enterprise Revenue
 
-> **Status: designed and tested, not live in production.** Per-tenant versioning ran in lower environments only. This is the reasoning behind the design.
+> **Status: POC, tested in lower environments only.** This is the reasoning behind the design.
 
 **The Lesson:** Not all tenants are created equal. Risk tolerance varies.
 
@@ -1263,34 +1242,32 @@ UPDATE tenants SET version = '3.1' WHERE tenant_id = 'problematic-tenant';
 - Enterprise tenants upgrade to proven stable versions
 - No forced upgrades that risk churn
 
-**Business Impact:** Once live, this lets us ship quarterly releases while enterprise tenants upgrade on their own schedule.
+**Business Impact:** The design allows quarterly releases while enterprise tenants upgrade on their own schedule.
 
 ---
 
-## Conclusion: Migration Done, Versioning Next
+## Conclusion: Migration Done, Versioning Proven in a POC
 
-This case study documents a real Kubernetes migration: 400+ tenants moved from VMs to AKS. The business problem that started it, letting enterprise customers stay on their chosen versions, has a tested design that isn't live yet.
+This case study documents a real Kubernetes migration: 400+ tenants moved from VMs to AKS. The business problem that started it, letting enterprise customers stay on their chosen versions, has a design tested in lower environments.
 
 **Proven in Production:**
 - 400+ tenants can move from VMs to AKS with zero downtime per tenant
 - Deployment speed (hours → minutes) enables faster iteration
 - Tenant onboarding (weeks → 30 minutes) removes sales friction
 
-**Tested in Lower Environments, Not Live Yet:**
+**Tested in Lower Environments (POC):**
 - Multi-version deployments running side by side
 - Routing each tenant to its version with database-driven configuration (YARP in the POC)
 - Blast radius isolation between versions
 
-**What's Next:** We're making the platform cloud-agnostic across Azure, AWS and OCI. Once that is stable, tenant-based auth and routing go in as Envoy configuration, starting on AWS and OCI, along with canary releases.
-
 **What Makes This Architecture Work:**
 - **Kubernetes** for resource isolation, auto-healing, and declarative state
-- **YARP** for tenant-to-version routing in the POC, with Envoy configuration planned for production
+- **YARP** for tenant-to-version routing in the POC
 - **Helm** for declarative multi-version, multi-environment, multi-region configuration
 - **ArgoCD** for GitOps-driven deployments
 - **Prometheus, Mimir, Loki, Fluent Bit and Grafana** for observability
 - **Istio gateway** for ingress in production (App Gateway + AGIC in the POC)
-- **Database-driven routing** for instant version switches without redeployment
+- **Database-driven routing** for instant version switches without redeployment, in the POC
 
 **The Business Impact:**
 
@@ -1300,7 +1277,7 @@ This isn't just a technical migration. It's the base for a business model that s
 - Sales can promise 30-minute onboarding (vs. weeks)
 - Zero-downtime deployments
 
-**What Per-Tenant Versioning Will Add:**
+**What Per-Tenant Versioning Is Designed to Add:**
 - Enterprise customers upgrade on their schedule (compliance-friendly)
 - Low-risk tenants provide early bug detection (protect enterprise revenue)
 - Independent scaling per version (resource efficiency)
@@ -1313,11 +1290,11 @@ Multi-version multi-tenant SaaS on VMs forces an impossible choice: force upgrad
 
 ## About This Case Study
 
-This case study was first written in December 2025, during an AKS migration for a B2B SaaS company. It was updated in December 2026, with the migration complete and all tenants in production. Per-tenant versioning is not live yet.
+This case study was first written in December 2025, during an AKS migration for a B2B SaaS company. It was updated in December 2026, with the migration complete and all tenants in production. Per-tenant versioning was a POC, tested in lower environments.
 
 **Technical Environment:**
 - Platform: Azure Kubernetes Service (AKS)
-- Version routing: YARP (Yet Another Reverse Proxy) in the POC, Envoy configuration planned for production
+- Version routing: YARP (Yet Another Reverse Proxy) in the POC
 - GitOps: ArgoCD with Helm
 - Observability: Prometheus (agent mode), Mimir, Fluent Bit, Loki, Grafana
 - Ingress: Istio gateway in production, Azure Application Gateway with AGIC in the POC
@@ -1325,17 +1302,17 @@ This case study was first written in December 2025, during an AKS migration for 
 
 **Deployment Scale:**
 - 14 microservices
-- 4 active versions planned (1-year LTS per release), not live yet
+- 4 active versions in the POC design (1-year LTS per release)
 - Auto-scaling node pools
 - Multi-environment: QA, UAT, Staging, Production
-- Multi-region: 8 production regions globally
+- Multi-region: multiple production regions globally
 - 400+ tenants in production
 
 **Architecture Patterns:**
 - Direct ingress routing for tenant UI apps
-- Version-aware routing for API services (YARP in the POC, not live yet)
-- Database-driven tenant-to-version mapping (designed, not live yet)
-- Phased rollout strategy (dummy → low-risk → general → enterprise; designed, not live yet)
+- Version-aware routing for API services (YARP, in the POC)
+- Database-driven tenant-to-version mapping (POC)
+- Phased rollout strategy (dummy → low-risk → general → enterprise; POC design)
 
 Facing similar versioning challenges? **[Let's discuss your architecture](/contact/)**.
 

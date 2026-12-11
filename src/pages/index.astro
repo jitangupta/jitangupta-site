@@ -4,14 +4,13 @@ import WebSiteSchema from "../components/schema/WebSiteSchema.astro";
 import AskAiButtons from "../components/AskAiButtons.astro";
 import { homePrompt } from "../data/fitCheck";
 import { services } from "../data/services";
-import { AVAILABILITY } from "../consts";
 import { getCollection } from "astro:content";
 
 const caseStudies = (await getCollection("caseStudies")).filter((cs) => !cs.data.draft);
 
-const homeTitle = "Jitan Gupta | Kubernetes, cloud and AI platform engineer for contract work";
+const homeTitle = "Jitan Gupta | Kubernetes migration, observability and AI platforms";
 const homeDescription =
-  "Platform engineer for cloud, Kubernetes and AI. I moved a 400+ tenant SaaS from Azure VMs to AKS with zero downtime per tenant. Available for contract and project work.";
+  "Platform engineer for cloud, Kubernetes and AI. I moved a 400+ tenant SaaS from Azure VMs to AKS with zero downtime per tenant. I also set up observability and build AI on the platform.";
 
 const workSteps = [
   { name: "Assessment", detail: "What runs today, what it depends on, and what could go wrong." },
@@ -29,7 +28,7 @@ const publicBuilds = [
 
 // Key order sets the display order on the home page.
 const csYears: Record<string, string> = {
-  "multi-tenant-aks-migration": "2025 — Present",
+  "multi-tenant-aks-migration": "2025",
   "user-management-migration": "2024",
   "probabilistic-deployment-orchestration": "2025",
   "university-credit-system-migration": "2021 — 2024",
@@ -39,7 +38,7 @@ const csBriefs: Record<string, string> = {
   "probabilistic-deployment-orchestration":
     "A working RAG-based POC, built in my homelab on data I modeled from a real release-planning problem. Designed to cut tenant upgrade planning from 2 hours to 10 minutes. Modeled annual savings: ~$5K.",
   "multi-tenant-aks-migration":
-    "400+ tenants moved from Azure VMs to AKS. Per-tenant versioning is designed and tested, not live yet. Today I'd automate the tenant-by-tenant validation with AI. Back then we did it manually.",
+    "400+ tenants moved from Azure VMs to AKS. Today I'd automate the tenant-by-tenant validation with AI. Back then we did it manually.",
   "university-credit-system-migration":
     "Cloud-native re-architecture of a university credit evaluation system. 300% improvement in deployment frequency. The kind of domain complexity where AI-generated code breaks on day one if you don't understand the system.",
   "user-management-migration":
@@ -188,10 +187,7 @@ const homepageCaseStudies = caseStudies
         <div class="hero-text reveal">
           <div class="meta-row">
             <span class="eyebrow">Mumbai · Building in public · 2026</span>
-            <a class="eyebrow" href="/contact">
-              <span style="display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;"></span>
-              Available for contract work
-            </a>
+            <span class="eyebrow">Kubernetes · Observability · AI platforms</span>
           </div>
 
           <h1 class="display">
@@ -355,7 +351,7 @@ const homepageCaseStudies = caseStudies
     <div class="wrap reveal">
       <span class="eyebrow">Contact</span>
       <h2 class="h2" style="margin-top:18px;">Tell me about your platform</h2>
-      <p class="lede">{AVAILABILITY}</p>
+      <p class="lede">Planning a migration, fixing noisy alerts, or scoping an AI POC? Send a short note on what runs today and what's hurting. I reply within two working days.</p>
       <div class="btn-row">
         <a class="btn primary" href="/contact/">
           Get in touch

@@ -29,13 +29,13 @@ const csMeta: Record<string, CsMeta> = {
     lesson: "The hardest part isn't the model. It's whether an on-call engineer would trust a probability score at 3am. That trust gap is exactly what AI-assisted dev is wrestling with today, and this POC hasn't had to cross it yet.",
   },
   "multi-tenant-aks-migration": {
-    year: "2025 — Present",
+    year: "2025",
     domain: "Platform migration",
     tags: ["AKS", "Kubernetes", "Multi-tenant", "Migration"],
     metrics: [
       { k: "Tenants migrated", v: "400+" },
       { k: "Downtime per tenant", v: "0s" },
-      { k: "Per-tenant versions", v: "Not live yet" },
+      { k: "Per-tenant versions", v: "POC" },
       { k: "Rollback path", v: "Always" },
     ],
     lesson: "We did tenant-by-tenant validation manually. Today I'd put an agent on it — but only with the 5-Check between the agent's signal and a green light to advance.",
