@@ -2,7 +2,7 @@
 title: 'University Credit System Modernization'
 pageTitle: 'How We Rebuilt a University’s Legacy Credit System with Cloud-Native Architecture – and Improved Deployment Frequency by 300%'
 seoTitle: 'Legacy to Cloud: How We Rebuilt a University Credit System and Improved Deployment Frequency by 300%'
-summary: 'We helped a leading North American university modernize its outdated credit evaluation system by rebuilding it as a scalable, mobile-friendly, cloud-native platform using .NET Core, Angular, and Azure.'
+summary: 'We modernized a leading North American university’s outdated credit evaluation system by rebuilding it as a scalable, mobile-friendly, cloud-native platform using .NET Core, Angular, and Azure.'
 description: 'Case study: Discover how we replaced three monolithic WebForms applications with a unified .NET Core and Angular platform hosted on Azure, boosting usability, scalability, and performance for a university’s mission-critical credit system.'
 pubDate: '24 Apr 2025'
 heroImage: '/case-study/credit-management/Credit Management System banner.png'
@@ -29,7 +29,7 @@ aiBridge: "Legacy modernization at its messiest. The kind of system complexity w
 ---
 [comment]:<> (Jitan’s leadership was instrumental in turning around our legacy system. His structured approach (starting with thorough documentation and ending with a fully modern cloud-native platform) helped us deliver better experiences for students, evaluators, and administrators.)
 
-## Client Context
+## Project Context
 A leading North American university was running a fragmented credit evaluation system: three disconnected apps, manual workflows, and no mobile support. Stakeholders were aware the system needed modernization to improve scale and student experience but needed support translating that vision into a clear execution plan.
 
 ## The Fire Drill: Taking Over Mid-Crisis
@@ -113,5 +113,5 @@ This migration was a huge jump in tech stack, system usability and delivery spee
 - Technical modernization creates opportunities for business process improvements.
 - I am grateful that stakeholders involved me in discussions that aligned me with business goals.
 
-Facing similar migration challenges? **[Let's discuss your architecture](#contact)**.
+Facing similar migration challenges? **[Let's discuss your architecture](/contact/)**.
 

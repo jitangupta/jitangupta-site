@@ -1337,7 +1337,7 @@ This case study was first written in December 2025, during an AKS migration for 
 - Database-driven tenant-to-version mapping (designed, not live yet)
 - Phased rollout strategy (dummy → low-risk → general → enterprise; designed, not live yet)
 
-Facing similar versioning challenges? **[Let's discuss your architecture](#contact)**.
+Facing similar versioning challenges? **[Let's discuss your architecture](/contact/)**.
 
 ---
 

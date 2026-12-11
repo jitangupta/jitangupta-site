@@ -40,9 +40,9 @@ We successfully migrated a multi-tenant system with no forced password resets an
 
 The migration was accomplished with minimal risk through careful planning, proof-of-concept validation, and robust fallback mechanisms that proved invaluable during deployment.
 
-## Client Challenge
+## The Challenge
 ### Legacy System Limitations
-The client ran a complex multi-tenant app ecosystem. It included a User Management system based on outdated technology:
+Our product was a complex multi-tenant app ecosystem. It included a User Management system based on outdated technology:
 
 - **Microsoft Membership**: No longer supported in modern .NET environments
 - **Distributed Authentication**: Multiple modules each maintaining separate login pages
@@ -51,7 +51,7 @@ The client ran a complex multi-tenant app ecosystem. It included a User Manageme
 - **Scalability Constraints**: Legacy system hosted on VM-based IIS without auto-scaling capabilities
 
 ### Business Objectives
-The client sought to:
+The goals were to:
 - Reduce technical debt by eliminating deprecated technology
 - Centralize identity management capabilities
 - Streamline engineering efforts for future feature implementations
@@ -169,4 +169,4 @@ The migration plan included:
 ### Future Enhancements
 Next, we’re enhancing the **UI authentication flow** and expanding **SSO**, making access even smoother.
 
-Facing similar migration challenges? **[Let's discuss your architecture](#contact)**.
+Facing similar migration challenges? **[Let's discuss your architecture](/contact/)**.
