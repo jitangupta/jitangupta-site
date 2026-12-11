@@ -34,7 +34,7 @@ Not a prompt influencer. Eleven years of production engineering — systems wher
 - Zero-Downtime Migration to AKS for 400+ Tenants (22% cost reduction)
 - AI-Powered Release Orchestration for Multi-Tenant SaaS (working RAG POC; cuts upgrade planning from 2 hours to 10 minutes, ~$17K modeled annual savings)
 - Legacy University Credit System modernized to cloud-native (300% deployment-frequency improvement)
-- User Management migration from Microsoft Membership to Azure (zero downtime)
+- User Management migration from Microsoft Membership to a custom-built version of ASP.NET Identity, hosted on Azure App Service (50K+ daily authentications, no forced password resets)
 
 ## Open Source Projects
 

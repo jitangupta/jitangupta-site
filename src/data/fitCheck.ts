@@ -22,7 +22,7 @@ export const homePrompt =
   "I'm considering Jitan Gupta (jitangupta.com) for a full-time role or a project. " +
   `Read his case studies at ${new URL("case-studies/", SITE_URL).href}. ` +
   "Context if you can't open links: 11 years in software, Kubernetes and AKS multi-tenant SaaS (400+ tenants migrated), " +
-  "Azure identity migration (50K+ daily logins), and current work on AI agents and MCP servers. " +
+  "migration to a custom-built version of ASP.NET Identity (50K+ daily logins), and current work on AI agents and MCP servers. " +
   "First ask me what I'm solving, my stack, and whether this is a hire or a contract. " +
   "Then tell me where he matches, where he doesn't, and 3 questions I should ask him.";
 
