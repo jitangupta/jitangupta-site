@@ -24,7 +24,7 @@ stats:
     description: "Improved deployment frequency with CI/CD, Docker, and AKS replacing manual IIS releases."
 draft: false
 fitCheck: false
-fitFacts: "Rebuilt three legacy apps into one .NET Core and Angular microservices system on AKS, with Kong, Helm, ArgoCD and ELK, for a North American university. Took over mid-project with no documentation. 40% better usability, 45% less maintenance, 300% more frequent deploys."
+fitFacts: "Rebuilt three legacy apps into one .NET Core and Angular microservices system on AKS, for a North American university. Took over the backend at 10% completion with no documentation and led a 3-engineer team to production. Others owned the infrastructure, including AKS, Kong, Helm and ArgoCD. 40% better usability, 45% less maintenance, 300% more frequent deploys."
 aiBridge: "Legacy modernization at its messiest. The kind of system complexity where AI-generated code breaks on day one if you don't understand the domain."
 ---
 [comment]:<> (Jitan’s leadership was instrumental in turning around our legacy system. His structured approach (starting with thorough documentation and ending with a fully modern cloud-native platform) helped us deliver better experiences for students, evaluators, and administrators.)
@@ -37,7 +37,7 @@ I was part of another project when some lead engineers left the organization, an
 I was happy for the opportunity and furious due to:
 - Limited product knowledge 
 - There wasn’t any documentation
-- People had worked for a few months, but there wasn’t any noticeable progress visible to stakeholders.
+- People had worked for a few months, but there wasn’t any noticeable progress visible to stakeholders. The migration was about 10% complete.
 
 Though a junior engineer was working on it.
 
@@ -53,6 +53,7 @@ And I started with documenting the first module and proposed plans of execution 
 - Present it to stakeholders to gain confidence before we migrate. Sometimes Agile helps a lot.
 - Once approved, I extracted the backend part from the documentation and converted it into small Jira tasks along with an epic for each module. The Frontend Engineering Manager did his part of the work.
 - The tasks were assigned to other backend engineers while I was focusing on documenting other modules.
+- I led a team of 3 engineers on the backend through to the production release.
 - Within 3 weeks, the documentation was completed, the development of the first module got completed, and APIs were ready for frontend integration.
 
 <div class="text-center mb-5 mt-2">
@@ -71,7 +72,9 @@ With Migration, we used Micro Service Architecture and built a cloud-native app 
 
 We used a CI/CD pipeline with Docker and deployed the application inside AKS.
 
-Other tools like Kong API Gateway, Helm-chart to store built docker images, and ArgoCD to view the Deployed Pods were used.
+Docker images were stored in a container registry and deployed to AKS with Helm charts. ArgoCD kept the cluster in sync with the configuration in Git and showed the state of the deployments, and Kong was the API gateway.
+
+The DevOps and infrastructure side was not mine on this project: I led the backend. I did learn how the pieces fit together, and I have since implemented most of these concepts at my current company.
 
 ## What Changed: Tech, Usability, Delivery Speed
 
@@ -80,7 +83,7 @@ This migration was a huge jump in tech stack, system usability and delivery spee
 - When we shifted from IIS inside the VM to Azure Kubernetes Service (AKS), scalability improved. The system became fault-tolerant.
 - We cut the tech debt and improved system performance by utilizing AKS, SPA and microservices.
 - Integration of the ELK stack helped us during and after migration to track the error handling and with system optimizations.
-- DevOps utilization at full potential with the help of Jenkins, Helm chart, KONG, Argocd, and AKS. Though they were out of my reach at the moment of modernization.
+- Jenkins, Helm, Kong, ArgoCD and AKS, set up by others, took releases from manual steps to a pipeline.
 
 **Before → VM, IIS, 3 apps**
 <div class="text-center mb-5 mt-2">
