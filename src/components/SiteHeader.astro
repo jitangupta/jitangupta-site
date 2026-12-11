@@ -130,7 +130,7 @@ const isActive = (href: string) =>
     color: var(--muted) !important;
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 820px) {
     .hdr-nav { display: none; }
     .hdr-burger { display: flex; }
   }
@@ -142,6 +142,7 @@ const isActive = (href: string) =>
       <img src="/JitanGupta%20Logo.png" alt="Jitan Gupta" class="hdr-logo" />
     </a>
     <nav class="hdr-nav" aria-label="Primary">
+      <a href="/services" class={isActive("/services") ? "active" : ""}>Services</a>
       <a href="/builds" class={isActive("/builds") || isActive("/frameworks") ? "active" : ""}>Builds</a>
       <a href="/promptmate" class={isActive("/promptmate") ? "active" : ""}>PromptMate</a>
       <a href="/writing" class={isActive("/writing") ? "active" : ""}>Writing</a>
@@ -164,6 +165,7 @@ const isActive = (href: string) =>
 </header>
 
 <div class="hdr-mobile-nav" id="hdr-mobile-nav" aria-hidden="true">
+  <a href="/services" class={isActive("/services") ? "active" : ""}>Services</a>
   <a href="/builds" class={isActive("/builds") || isActive("/frameworks") ? "active" : ""}>Builds</a>
   <a href="/promptmate" class={isActive("/promptmate") ? "active" : ""}>PromptMate</a>
   <a href="/writing" class={isActive("/writing") ? "active" : ""}>Writing</a>

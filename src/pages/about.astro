@@ -1,9 +1,10 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { AVAILABILITY } from "../consts";
 
 const title = "About — Jitan Gupta";
-const description = "Mumbai-based engineer. Eleven years of production systems, two-plus building at the AI layer.";
+const description = "Mumbai-based platform engineer for cloud, Kubernetes and AI. Eleven years of production software, available for contract work.";
 ---
 
 <!doctype html>
@@ -364,12 +365,12 @@ const description = "Mumbai-based engineer. Eleven years of production systems, 
             <div class="reveal">
               <span class="eyebrow">About</span>
               <h1 class="h2" style="margin-top:18px; margin-bottom: 32px;">
-                Engineer. Currently building at the AI layer. Eleven years of production systems sitting behind it.
+                Platform engineer for cloud, Kubernetes and AI. Eleven years of production software behind it.
               </h1>
 
               <div class="prose">
                 <p>
-                  I build <strong>AI infrastructure and developer tooling, in public</strong>. The work is MCP servers, agent workflows, Chrome extensions, pre-merge frameworks for AI-generated code. The shared trait: each one started as a problem in real engineering work, then became something other engineers can pick up.
+                  I work on <strong>the platform first, then the AI that runs on it</strong>. That means moving workloads from VMs to Kubernetes, setting up observability people trust, and building RAG, MCP servers and agents on top. The tools I build for myself are open source, so other engineers can pick them up.
                 </p>
                 <p>
                   Over eleven years, I have shipped production software: Kubernetes migrations across 400+ tenants, custom ASP.NET Identity systems, legacy modernization for university payment platforms, a working POC for AI-assisted release planning. That depth is the reason I can tell where AI helps and where it quietly breaks things.
@@ -378,7 +379,7 @@ const description = "Mumbai-based engineer. Eleven years of production systems, 
                   I publish on YouTube in Hinglish, episode by episode. The most useful videos are the ones that include the part where it broke and what I did about it.
                 </p>
                 <p>
-                  If you're building serious AI infrastructure, organizing a builders event, or want to talk about something specific, <a href="/contact">get in touch</a>.
+                  {AVAILABILITY} If you're planning a move to Kubernetes, fixing your alerting, or putting AI on your own platform, <a href="/contact">get in touch</a>.
                 </p>
               </div>
             </div>
@@ -449,7 +450,7 @@ const description = "Mumbai-based engineer. Eleven years of production systems, 
           <div class="section-head reveal">
             <div>
               <span class="eyebrow">Trajectory</span>
-              <h2 class="h2" style="margin-top: 18px;">Eleven years of production systems. Now building at the AI layer.</h2>
+              <h2 class="h2" style="margin-top: 18px;">Eleven years of production software. Now building AI on the platform.</h2>
             </div>
             <p class="lede">
               Five companies, two co-founded startups, one consistent thread: owning the hard migration at the platform level. The long version is in the case studies.
@@ -460,8 +461,8 @@ const description = "Mumbai-based engineer. Eleven years of production systems, 
             <div class="timeline-row reveal">
               <span class="year">2024 — Present</span>
               <div>
-                <h3>Senior Engineer — LeahAI · AI layer</h3>
-                <p>Migrated 14 microservices from Azure VMs to AKS across 400+ tenants, using AGIC + YARP for tenant-based version routing, GitOps with Helm and ArgoCD. Built a RAG-based deployment orchestration POC (Azure AI Foundry + Qdrant) that cuts release planning from 2 hours to 10 minutes. Migrated the identity platform serving 50K+ daily authentications with no forced password resets. In parallel: cb-mcp-server, PromptMate, Cowork Boilerplate, the 5-Check framework, weekly videos.</p>
+                <h3>Senior Engineer · 400+ tenant B2B SaaS platform</h3>
+                <p>Migrated 14 microservices from Azure VMs to AKS across 400+ tenants, with an Istio gateway and GitOps through Helm and ArgoCD. Proved per-tenant version routing in a YARP-based POC. Now taking the platform to AWS and OCI, in QA testing. Built a RAG-based deployment orchestration POC (Azure AI Foundry + Qdrant) that cuts release planning from 2 hours to 10 minutes. Migrated the identity platform serving 50K+ daily authentications with no forced password resets. In parallel: cb-mcp-server, PromptMate, Cowork Boilerplate, the 5-Check framework, weekly videos.</p>
               </div>
             </div>
             <div class="timeline-row reveal">
@@ -522,12 +523,13 @@ const description = "Mumbai-based engineer. Eleven years of production systems, 
           <div>
             <a class="brand" href="/"><img src="/JitanGupta%20Logo.png" alt="Jitan Gupta" style="height:44px;width:auto;display:block;mix-blend-mode:multiply;" /></a>
             <p class="body" style="font-size:14.5px; max-width: 42ch; margin-top: 12px;">
-              Engineer building AI infrastructure and developer tooling, in public. Mumbai, India.
+              Platform engineer for cloud, Kubernetes and AI. Mumbai, India.
             </p>
           </div>
           <div>
             <h4>Sitemap</h4>
             <ul>
+              <li><a href="/services">Services</a></li>
               <li><a href="/builds">Builds</a></li>
               <li><a href="/frameworks">Frameworks</a></li>
               <li><a href="/case-studies">Case studies</a></li>

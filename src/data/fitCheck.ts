@@ -19,7 +19,7 @@ const assistants: Assistant[] = [
 const MAX_URL_LENGTH = 2000;
 
 export const homePrompt =
-  "I'm considering Jitan Gupta (jitangupta.com) for a full-time role or a project. " +
+  "I'm considering Jitan Gupta (jitangupta.com) for contract work on cloud, Kubernetes or AI platforms, or for a full-time role. " +
   `Read his case studies at ${new URL("case-studies/", SITE_URL).href}. ` +
   "Context if you can't open links: 11 years in software, Kubernetes and AKS multi-tenant SaaS (400+ tenants migrated), " +
   "migration to a custom-built version of ASP.NET Identity (50K+ daily logins), and current work on AI agents and MCP servers. " +

@@ -572,9 +572,9 @@ Currently a working POC; driving adoption is the next phase. The build is real �
 
 This POC sits at the intersection I care most about: taking LLMs out of the demo phase and wiring them into real operational decisions — with the guardrails, auditability, and skepticism that production systems demand.
 
-If your team is building in this space — applied AI on top of real infrastructure, multi-tenant platforms, deployment intelligence — I'd genuinely enjoy comparing notes. And if you're hiring for Forward Deployed, Applied AI, or AI Platform Engineering roles, this case study is a fair sample of how I work: build the thing end-to-end, measure it honestly, and write down what's still unproven.
+If your team is building in this space — applied AI on top of real infrastructure, multi-tenant platforms, deployment intelligence — I'd genuinely enjoy comparing notes. And if you need this kind of work done, on contract or in a full-time role, this case study is a fair sample of how I work: build the thing end-to-end, measure it honestly, and write down what's still unproven.
 
-[Get in touch](/contact) — I'm open to full-time roles, globally remote or with relocation.
+[Get in touch](/contact) — I'm available for contract and project work, and also open to full-time roles, globally remote or relocation with visa sponsorship (EU/Gulf).
 
 ---
 

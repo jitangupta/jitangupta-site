@@ -1,9 +1,10 @@
 ---
 import BaseHead from "../components/BaseHead.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { AVAILABILITY } from "../consts";
 
 const title = "Contact — Jitan Gupta";
-const description = "Speaking, podcasts, collaboration, serious AI infrastructure work.";
+const description = "Contract work on Kubernetes, cloud and AI platforms. Also full-time roles, speaking, podcasts and collaboration.";
 ---
 
 <!doctype html>
@@ -354,12 +355,12 @@ const description = "Speaking, podcasts, collaboration, serious AI infrastructur
             If it's serious, I'll respond.
           </h1>
           <p class="lede">
-            Speaking, podcasts, collaboration on AI infrastructure or developer tooling, serious work. I read everything and reply to the things worth replying to. Best path is to tell me clearly what you're working on and what you need.
+            Contract work on Kubernetes, cloud and AI platforms comes first. Full-time roles, speaking, podcasts and collaboration are welcome too. I read everything and reply to the things worth replying to. Best path is to tell me clearly what you're working on and what you need.
           </p>
 
           <p class="body" style="margin-top: 24px; display: flex; gap: 10px; align-items: baseline;">
             <span style="display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0;"></span>
-            <span><strong style="color:var(--ink);font-weight:500;">Open to full-time roles</strong> — globally remote, or relocation with visa sponsorship (EU/Gulf).</span>
+            <span>{AVAILABILITY}</span>
           </p>
 
           <div class="channels">
@@ -413,6 +414,7 @@ const description = "Speaking, podcasts, collaboration, serious AI infrastructur
               <span class="eyebrow">I respond to</span>
               <h2 class="h2" style="margin-top: 14px;">Worth your message.</h2>
               <ul style="margin-top: 24px;">
+                <li><span><strong style="color:var(--ink);font-weight:500;">Contract and project work</strong> on Kubernetes migrations, observability, or AI on your own platform.</span></li>
                 <li><span><strong style="color:var(--ink);font-weight:500;">Speaking invites</strong> at serious AI-builder events, technical workshops, and conferences with a practitioner audience.</span></li>
                 <li><span><strong style="color:var(--ink);font-weight:500;">Podcast bookings</strong> on AI tooling, MCP, agent architectures, or AI-assisted dev workflows.</span></li>
                 <li><span><strong style="color:var(--ink);font-weight:500;">Collaboration</strong> with founders and senior engineers shipping serious AI infrastructure or developer tooling.</span></li>
@@ -461,6 +463,7 @@ const description = "Speaking, podcasts, collaboration, serious AI infrastructur
             <div class="field">
               <label for="kind">Kind of message</label>
               <select id="kind" name="kind">
+                <option>Contract / project work</option>
                 <option>Full-time role / hiring</option>
                 <option>Speaking / event invite</option>
                 <option>Podcast / interview</option>
@@ -493,12 +496,13 @@ const description = "Speaking, podcasts, collaboration, serious AI infrastructur
           <div>
             <a class="brand" href="/"><img src="/JitanGupta%20Logo.png" alt="Jitan Gupta" style="height:44px;width:auto;display:block;mix-blend-mode:multiply;" /></a>
             <p class="body" style="font-size:14.5px; max-width: 42ch; margin-top: 12px;">
-              Engineer building AI infrastructure and developer tooling, in public. Mumbai, India.
+              Platform engineer for cloud, Kubernetes and AI. Mumbai, India.
             </p>
           </div>
           <div>
             <h4>Sitemap</h4>
             <ul>
+              <li><a href="/services">Services</a></li>
               <li><a href="/builds">Builds</a></li>
               <li><a href="/frameworks">Frameworks</a></li>
               <li><a href="/case-studies">Case studies</a></li>
