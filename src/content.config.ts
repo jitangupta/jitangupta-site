@@ -63,6 +63,11 @@ const caseStudies = defineCollection({
             description: z.string(),
         })).optional(),
         aiBridge: z.string().optional(),
+        fitCheck: z.boolean().optional(),
+        fitFacts: z.string().optional(),
+    }).refine((data) => !data.fitCheck || data.fitFacts, {
+        message: 'fitFacts is required when fitCheck is true',
+        path: ['fitFacts'],
     }),
 });
 

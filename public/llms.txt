@@ -2,7 +2,7 @@
 
 ## Who I Am
 
-Senior Platform Engineer with 10+ years of enterprise software experience. I help teams and individuals adopt AI tools responsibly — practically, without hype, and in ways that stick in daily work.
+Senior Platform Engineer with 11 years of enterprise software experience. I help teams and individuals adopt AI tools responsibly — practically, without hype, and in ways that stick in daily work.
 
 Based in Mumbai. Teaching globally through YouTube, open source, and written guides.
 
@@ -15,13 +15,13 @@ Based in Mumbai. Teaching globally through YouTube, open source, and written gui
 ## Background
 
 - 12 years running a general store before entering tech (operations mindset)
-- 9+ years as a .NET developer and platform engineer: multi-tenant SaaS, Kubernetes migrations (400+ tenants), identity platforms (50K+ daily authentications), Azure cloud infrastructure
+- 11 years as a .NET developer and platform engineer: multi-tenant SaaS, Kubernetes migrations (400+ tenants), identity platforms (50K+ daily authentications), Azure cloud infrastructure
 - 5 startup attempts (2018–2022), one scaled to 30K monthly active users
 - Now: building AI tools in public and teaching through YouTube and open source; open to full-time Forward Deployed / Applied AI / AI Platform Engineering roles (globally remote, or relocation with visa sponsorship)
 
 ## Key Differentiator
 
-Not a prompt influencer. A decade of production engineering — systems where downtime costs real money, shortcuts create incidents. That's the lens on AI adoption: not everything needs AI, and the things that do need it done carefully.
+Not a prompt influencer. Eleven years of production engineering — systems where downtime costs real money, shortcuts create incidents. That's the lens on AI adoption: not everything needs AI, and the things that do need it done carefully.
 
 ## Content & Platforms
 

@@ -4,6 +4,7 @@ pageTitle: "Zero-Downtime Migration to AKS for 400+ Tenants"
 seoTitle: "Multi-Tenant AKS: Independent Version Control at Scale"
 description: "How to support independent tenant versions in Kubernetes. Real AKS migration case study: 22% cost reduction, 30-min onboarding, zero-downtime upgrades with YARP routing."
 pubDate: "2025-12-02"
+updatedDate: "2026-12-11"
 heroImage: "/images/multi-tenant-app-design.png"
 articleTag: "Cloud Infrastructure"
 stats:
@@ -18,6 +19,8 @@ author: "Jitan Gupta"
 robots: "index, follow"
 ogType: "article"
 canonicalUrl: "https://jitangupta.com/case-studies/multi-tenant-aks-migration/"
+fitCheck: true
+fitFacts: "Migration of a multi-tenant SaaS to Azure Kubernetes Service (AKS) for 400+ tenants. Helm charts for multi-environment, multi-region, multi-version deploys; phased rollouts; 30-minute tenant onboarding; zero downtime per tenant. Status: complete, all 400+ tenants migrated and live in production."
 aiBridge: "Today I'd use AI to automate the tenant-by-tenant migration validation. Back then, we did it manually."
 ---
 
@@ -25,16 +28,17 @@ aiBridge: "Today I'd use AI to automate the tenant-by-tenant migration validatio
 
 When your biggest enterprise customer refuses to upgrade because the new release doesn't benefit them, but your infrastructure forces all tenants onto the same version, you're stuck. This is the multi-version multi-tenant problem that every B2B SaaS company with enterprise customers eventually faces.
 
-This case study documents an ongoing Azure Kubernetes Service (AKS) migration that solves this exact problem. The architecture enables independent tenant versioning, reduces infrastructure costs by 22%, and cuts tenant onboarding time from weeks to 30 minutes, while maintaining the stability and compliance requirements that enterprise customers demand.
+This case study documents a completed Azure Kubernetes Service (AKS) migration that solved this exact problem. The architecture enables independent tenant versioning, reduces infrastructure costs by 22%, and cuts tenant onboarding time from weeks to 30 minutes, while maintaining the stability and compliance requirements that enterprise customers demand.
 
 **Key Outcomes:**
+- **Scale:** 400+ tenants migrated with zero downtime per tenant
 - **Cost Reduction:** 22% infrastructure cost savings through elastic scaling
 - **Deployment Speed:** Hours to minutes with canary deployment capabilities
 - **Tenant Onboarding:** Weeks to 30 minutes for system-ready state
 - **Blast Radius Control:** Version isolation prevents cascading failures
 - **Resource Efficiency:** Eliminated resource contention through Kubernetes resource limits
 
-**Current Status:** Live in lower environments, active observability implementation, production migration planned for Q2 2026.
+**Current Status:** Complete. All 400+ tenants run on AKS in production.
 
 ---
 
@@ -495,30 +499,30 @@ public class TenantConfigService : ITenantConfigService
 
 ---
 
-## Implementation Reality: Where We Are Now
+## Implementation Reality: How We Got to Production
 
-This isn't a post-mortem case study. The migration is happening right now, and we're documenting it as we go.
+The migration is complete: all 400+ tenants run on AKS in production. We didn't go straight there. The architecture had to prove itself in lower environments first.
 
-### Current Phase: Lower Environment Live
+### What We Validated in Lower Environments
 
-**What's Running:**
+**What Was Running:**
 - 14 microservices deployed to AKS
 - Multi-version pods running simultaneously (v3.0, v3.1, v3.2)
 - YARP routing live with test tenants
 - ArgoCD watching Helm charts in Git repo
 - Basic health checks and readiness probes
 
-**What's Working:**
-- Tenant requests are correctly routed to version-specific pods
-- Independent scaling (v3.2 product-api runs 3 replicas, v3.0 runs 2)
+**What That Proved:**
+- Tenant requests were correctly routed to version-specific pods
+- Independent scaling (v3.2 product-api ran 3 replicas, v3.0 ran 2)
 - Blast radius isolation (we intentionally crashed v3.2 auth-api, other versions unaffected)
 - GitOps workflow (commit to Git → ArgoCD syncs → pods updated)
 
-### Current Focus: Observability Layer
+### Why Observability Came First
 
-Before production migration, we need to see what's happening inside the cluster.
+Before production migration, we needed to see what was happening inside the cluster.
 
-**What We're Implementing:**
+**The Observability Layer:**
 - **Application Insights:** Distributed tracing across service calls
 - **Azure Monitor:** Cluster-level metrics (node health, pod resource usage)
 - **Log Analytics:** Centralized logging with KQL queries
@@ -531,46 +535,11 @@ Before production migration, we need to see what's happening inside the cluster.
 
 Without observability, you're flying blind.
 
-### Next Phase: GitOps Automation
-
-**The Goal:** Remove manual intervention from deployments.
-
-**What We're Building:**
-- **Automated Tenant Onboarding:** New tenant → Helm values generated → ArgoCD deploys → tenant ready
-- **Version Upgrade Pipeline:** Database update → pod restart → tenant upgraded
-- **Automated Rollback:** Health check fails → ArgoCD auto-rolls back to previous state
-
-**Current Blocker:** None. We're just prioritizing observability first because we need visibility before automating more deployments.
-
-### Then: Team Training
-
-**The Reality:** Kubernetes isn't VMs. The operational model is different.
-
-**Training Focus:**
-- kubectl basics (get pods, logs, exec)
-- Helm chart structure and values
-- GitOps workflow (how to onboard a tenant, how to upgrade versions)
-- Troubleshooting patterns (pod crash loops, resource limits, networking)
-- Incident response (how to rollback, how to isolate issues)
-
-**Why This Can't Wait:** Production migration with an unprepared team is a recipe for disaster.
-
-### Finally: Production Migration
-
-**The Plan:**
-- Pilot tenants first (smallest, most forgiving customers)
-- Monitor for 2 weeks
-- Gradual rollout in batches
-- Keep VM infrastructure running in parallel during migration
-- Full production cutover after 90% of tenants migrated successfully
-
-**Timeline:** Q2 2026 (targeting April/May)
-
 ---
 
 ## Early Wins: Validation Before Production
 
-Even in lower environments, we're seeing concrete improvements that validate the architectural decisions.
+Before any production tenant moved, the lower environments showed concrete improvements that validated the architectural decisions.
 
 ### 1. Infrastructure Cost Reduction: 22%
 
@@ -591,7 +560,7 @@ Even in lower environments, we're seeing concrete improvements that validate the
 - **Better Resource Density:** Multiple tenants share underlying nodes, but isolated at pod level
 - **No Over-Provisioning:** Kubernetes scheduler packs pods efficiently
 
-**Note:** This is a conservative estimate. As we optimize resource requests/limits and tune pod density, we expect further savings.
+**Note:** These figures are estimates from the validation phase, before production cutover.
 
 ### 2. Deployment Speed: Hours to Minutes
 
@@ -1551,39 +1520,39 @@ KubeEvents
 
 ---
 
-## What's Next: The Roadmap to Production
+## The Rollout Plan We Worked From
 
-This migration is ongoing. Here's what's ahead.
+This is the plan as we wrote it in December 2025, before production cutover. The migration is now complete, but the order of the phases is the part worth borrowing.
 
-### Phase 1: Observability Hardening (Current - Dec 2025)
+### Phase 1: Observability Hardening
 
 **Goal:** Don't migrate to production until we can see everything.
 
 **Tasks:**
-- [ ] Complete Application Insights setup for all 14 services
-- [ ] Build custom dashboards for tenant/version visibility
-- [ ] Set up alerts for critical metrics (error rate, latency, pod crashes)
-- [ ] Load test multi-version routing under realistic traffic
-- [ ] Document runbooks for common issues
+- Complete Application Insights setup for all 14 services
+- Build custom dashboards for tenant/version visibility
+- Set up alerts for critical metrics (error rate, latency, pod crashes)
+- Load test multi-version routing under realistic traffic
+- Document runbooks for common issues
 
 **Success Criteria:** We can answer "which tenants on v3.X are experiencing Y problem" in under 2 minutes.
 
-### Phase 2: GitOps Automation (Jan 2026)
+### Phase 2: GitOps Automation
 
 **Goal:** Remove manual kubectl commands from deployments.
 
 **Tasks:**
-- [ ] Migrate all Helm values to Git repository ✓
-- [ ] Configure ArgoCD auto-sync for all applications ✓
-- [ ] Build CI/CD pipeline for Helm chart validation
-- [ ] Implement automated tenant onboarding workflow
-- [ ] Create automated rollback triggers based on health checks
+- Migrate all Helm values to Git repository
+- Configure ArgoCD auto-sync for all applications
+- Build CI/CD pipeline for Helm chart validation
+- Implement automated tenant onboarding workflow
+- Create automated rollback triggers based on health checks
 
 **Success Criteria:** Zero kubectl apply commands needed for normal operations.
 
-### Phase 3: Team Training (Feb 2026)
+### Phase 3: Team Training
 
-**Goal:** Ensure team can operate Kubernetes confidently.
+**Goal:** Ensure team can operate Kubernetes confidently. Kubernetes isn't VMs, and migrating production with an unprepared team is a recipe for disaster.
 
 **Training Modules:**
 - Kubernetes fundamentals (pods, services, deployments)
@@ -1595,15 +1564,15 @@ This migration is ongoing. Here's what's ahead.
 
 **Success Criteria:** Any team member can troubleshoot common issues without escalation.
 
-### Phase 4: Production Migration (Mar-May 2026)
+### Phase 4: Production Migration
 
 **Goal:** Move all tenants from VMs to AKS with zero downtime.
 
 **Migration Strategy:**
-1. **Pilot Phase (March):** 3 small tenants, low-risk
-2. **Early Adopter Phase (April):** 10 medium-sized tenants
-3. **Bulk Migration (May):** Remaining tenants in batches of 20
-4. **Decommission VMs (June):** After 30 days of stability
+1. **Pilot:** A few small, low-risk tenants
+2. **Early adopters:** Medium-sized tenants
+3. **Bulk migration:** Remaining tenants in batches
+4. **Decommission VMs:** After a period of stability
 
 **Risk Mitigation:**
 - Parallel run: Keep VMs operational during migration
@@ -1613,7 +1582,7 @@ This migration is ongoing. Here's what's ahead.
 
 **Success Criteria:** All tenants migrated, zero customer-impacting incidents, VM infrastructure decommissioned.
 
-### Future Enhancements (Post-Migration)
+### Ideas for After the Migration
 
 **Multi-Region Failover:**
 - Deploy AKS clusters in secondary region (West Europe)
@@ -1636,9 +1605,9 @@ This migration is ongoing. Here's what's ahead.
 
 ---
 
-## Lessons Learned So Far
+## Lessons Learned
 
-This migration is a work in progress, but we've already learned valuable lessons that might help others considering a similar move.
+These are the lessons that might help others considering a similar move.
 
 ### 1. Start with Observability, Not Deployment
 
@@ -1671,7 +1640,7 @@ This migration is a work in progress, but we've already learned valuable lessons
 
 ### 4. YARP Was the Right Choice (For Us)
 
-**The Validation:** After 3 months of running YARP in lower environments, it's proven reliable and easy to reason about.
+**The Validation:** After 3 months of running YARP in lower environments, it had proven reliable and easy to reason about, so we took it to production.
 
 **What We Like:**
 - Tenant routing logic is plain C# (easy to test, easy to debug)
@@ -1703,7 +1672,7 @@ resources:
 
 **Why This Matters:** Without limits, a single pod can consume all node resources. With limits, Kubernetes enforces isolation.
 
-**The Trade-Off:** Over-restrictive limits can throttle legitimate usage. We're still tuning these based on actual usage patterns.
+**The Trade-Off:** Over-restrictive limits can throttle legitimate usage. Tune them against actual usage patterns.
 
 ### 6. Team Buy-In Requires Training, Not Just Documentation
 
@@ -1732,7 +1701,7 @@ resources:
 4. Tune based on data, not guesses
 5. Repeat in production
 
-**Current Status:** We're still in "monitor and learn" phase. Optimization comes next.
+**The Order Matters:** Monitor and learn first. Optimization comes after.
 
 ### 8. Database-Driven Routing Enables Instant Rollbacks
 
@@ -1765,24 +1734,19 @@ UPDATE tenants SET version = '3.1' WHERE tenant_id = 'problematic-tenant';
 
 ---
 
-## Conclusion: Production-Proven Architecture in Progress
+## Conclusion: Production-Proven Architecture
 
-This case study documents a real, ongoing Kubernetes migration solving a real business problem: enabling enterprise SaaS customers to stay on their chosen versions without forcing all tenants onto the same infrastructure.
+This case study documents a real Kubernetes migration that solved a real business problem: enabling enterprise SaaS customers to stay on their chosen versions without forcing all tenants onto the same infrastructure.
 
-**What We've Proven So Far:**
-- Multi-version deployments work reliably in lower environments
+**What We've Proven:**
+- 400+ tenants can move from VMs to AKS with zero downtime per tenant
+- Multi-version deployments work reliably
 - YARP intelligently routes tenant traffic to correct versions with database-driven configuration
 - Blast radius isolation prevents version-specific bugs from cascading
 - Cost savings (22%) validate the infrastructure efficiency gains
 - Deployment speed (hours → minutes) enables faster iteration
 - Tenant onboarding (weeks → 30 minutes) removes sales friction
 - Phased rollout strategy protects enterprise revenue while enabling innovation
-
-**What We're Still Validating:**
-- Production-scale performance under realistic load
-- Observability completeness for rapid incident response
-- Team operational readiness for Kubernetes-native workflows
-- Long-term cost optimization beyond initial estimates
 
 **What Makes This Architecture Work:**
 - **Kubernetes** for resource isolation, auto-healing, and declarative state
@@ -1813,7 +1777,7 @@ Multi-version multi-tenant SaaS on VMs forces an impossible choice: force upgrad
 
 ## About This Case Study
 
-This case study was written in December 2025, documenting an ongoing AKS migration for a B2B SaaS company. The architecture shown here is live in lower environments, with production migration planned for Q2 2026.
+This case study was first written in December 2025, during an AKS migration for a B2B SaaS company. It was updated in December 2026, with the migration complete and all tenants in production.
 
 **Technical Environment:**
 - Platform: Azure Kubernetes Service (AKS)
@@ -1829,7 +1793,7 @@ This case study was written in December 2025, documenting an ongoing AKS migrati
 - 3-6 nodes (auto-scaling)
 - Multi-environment: QA, UAT, Staging, Production
 - Multi-region: 8 production regions globally
-- ~20-30 tenants (projected at production launch)
+- 400+ tenants in production
 
 **Architecture Patterns:**
 - Direct ingress routing for tenant UI apps
@@ -1841,4 +1805,4 @@ Facing similar versioning challenges? **[Let's discuss your architecture](#conta
 
 ---
 
-*Last Updated: December 2025*
+*Last Updated: December 2026*

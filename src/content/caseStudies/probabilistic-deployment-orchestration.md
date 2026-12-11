@@ -18,6 +18,8 @@ author: "Jitan Gupta"
 robots: "index, follow"
 ogType: "article"
 canonicalUrl: "https://jitangupta.com/case-studies/probabilistic-deployment-orchestration/"
+fitCheck: true
+fitFacts: "Working POC of AI-assisted release planning for multi-tenant SaaS, built with .NET, Azure OpenAI, Qdrant, GPT-4, Helm and ArgoCD. Designed to cut upgrade planning from about 2 hours to 10 minutes. Savings of about $17K a year for 400 tenants are modeled, not measured. Not yet in production."
 aiBridge: "A working RAG-based POC that turns 2 hours of tenant upgrade planning into 10 minutes. Probabilistic models recommending deployment decisions."
 ---
 
@@ -578,7 +580,7 @@ If your team is building in this space — applied AI on top of real infrastruct
 
 ## About the Author
 
-**Jitan Gupta** is a Senior Engineer with 9.5 years of development experience, specializing in cloud infrastructure, Kubernetes orchestration, and AI-powered operational tools. Currently leading an AKS migration for a 400+ tenant SaaS platform, he combines deep technical expertise with business operations experience to build systems that solve real problems.
+**Jitan Gupta** is a Senior Engineer with 11 years of development experience, specializing in cloud infrastructure, Kubernetes orchestration, and AI-powered operational tools. Currently leading an AKS migration for a 400+ tenant SaaS platform, he combines deep technical expertise with business operations experience to build systems that solve real problems.
 
 **Areas of Expertise:**
 - Azure infrastructure (AKS, Application Gateway, AGIC, YARP)

@@ -18,11 +18,13 @@ testimonialAuthorImage: '/case-study/testimonials/case-study-profile.jpg'
 stats:
   - percentage: "100%"
     description: "Eliminated dependency on the outdated Microsoft Membership framework, ensuring future-proof authentication"
-  - percentage: "85%"
-    description: "Enhanced scalability through Azure cloud services"
+  - percentage: "0"
+    description: "Forced password resets for users during the migration"
   - percentage: "24/7"
     description: "Flexible architecture supporting future growth"
 draft: false
+fitCheck: true
+fitFacts: "Moved a multi-tenant user management system off the unsupported Microsoft Membership framework to .NET Core on Azure App Service, with a central SSO-ready login. Zero downtime, no forced password resets, rollback tested after a failed deploy. Live since 2025. 50K+ daily authentications."
 aiBridge: "Identity systems have zero margin for error. AI accelerates the boring parts, but a human must own the critical path."
 ---
 ## Seamless User Management Migration: Future-Proofing with Azure
@@ -32,6 +34,7 @@ We successfully migrated a multi-tenant system without downtime, improving scala
 - Enabled cloud scalability via Azure App Service deployment
 - Created a centralized identity management architecture
 - Maintained system availability with zero disruption for tenants
+- Serves 50K+ daily authentications
 - Established a foundation for future feature expansion
 
 The migration was accomplished with minimal risk through careful planning, proof-of-concept validation, and robust fallback mechanisms that proved invaluable during deployment.

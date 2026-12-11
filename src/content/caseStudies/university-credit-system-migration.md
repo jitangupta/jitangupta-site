@@ -23,12 +23,14 @@ stats:
   - percentage: "300%"
     description: "Improved deployment frequency with CI/CD, Docker, and AKS replacing manual IIS releases."
 draft: false
+fitCheck: false
+fitFacts: "Rebuilt three legacy apps into one .NET Core and Angular microservices system on AKS, with Kong, Helm, ArgoCD and ELK, for a North American university. Took over mid-project with no documentation. 40% better usability, 45% less maintenance, 300% more frequent deploys."
 aiBridge: "Legacy modernization at its messiest. The kind of system complexity where AI-generated code breaks on day one if you don't understand the domain."
 ---
 [comment]:<> (Jitan’s leadership was instrumental in turning around our legacy system. His structured approach (starting with thorough documentation and ending with a fully modern cloud-native platform) helped us deliver better experiences for students, evaluators, and administrators.)
 
 ## Client Context
-A mid-sized North American university was running a fragmented credit evaluation system: three disconnected apps, manual workflows, and no mobile support. Stakeholders were aware the system needed modernization to improve scale and student experience but needed support translating that vision into a clear execution plan.
+A leading North American university was running a fragmented credit evaluation system: three disconnected apps, manual workflows, and no mobile support. Stakeholders were aware the system needed modernization to improve scale and student experience but needed support translating that vision into a clear execution plan.
 
 ## The Fire Drill: Taking Over Mid-Crisis
 I was part of another project when some lead engineers left the organization, and the project hung in between. Some senior members (Director of Engineering, Product Managers, aka stakeholders) with whom I had already worked. They assigned me the backend of the project to lead. 
@@ -67,7 +69,7 @@ The existing apps and services were deployed in IIS inside a VM in Azure. 
 
 With Migration, we used Micro Service Architecture and built a cloud-native app using roles and permissions by unifying a single client-facing app used by all types of users (Students, Evaluators and Admins).
 
-We used a CI/CP pipeline with Docker and deployed the application inside AKS.
+We used a CI/CD pipeline with Docker and deployed the application inside AKS.
 
 Other tools like Kong API Gateway, Helm-chart to store built docker images, and ArgoCD to view the Deployed Pods were used.
 
