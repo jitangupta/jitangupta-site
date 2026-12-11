@@ -13,7 +13,7 @@
 
 ## About
 
-- Current role (2024 to present): Senior Engineer on a 400+ tenant B2B SaaS platform, moved from the application side to platform and infrastructure. The employer is not named publicly.
+- Current role (2024 to present): Senior Engineer on a 400+ tenant B2B SaaS platform, moved from the application side to platform and infrastructure.
 - In that role: took the move from Azure VMs to AKS from his own proof of concept to production; built centralized observability with Grafana, Loki, and Mimir that cut weekly production alert messages from about 270 to under 25; works with Terraform, Helm, and Istio.
 - Eleven years shipping production software: mostly .NET full stack, then Kubernetes, Azure, and platform engineering.
 - Before tech: ran a general store for 5 years, then co-founded two startups, one of which reached 30K monthly active users. That gives a business and operations view of engineering trade-offs.

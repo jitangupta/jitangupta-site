@@ -579,7 +579,7 @@ If your team is building in this space — applied AI on top of real infrastruct
 
 ## About the Author
 
-**Jitan Gupta** is a Senior Engineer with 11 years of development experience, specializing in cloud infrastructure, Kubernetes orchestration, and AI-powered operational tools. Having led an AKS migration for a 400+ tenant SaaS platform and now taking it to AWS and OCI, he combines deep technical expertise with business operations experience to build systems that solve real problems.
+**Jitan Gupta** is a Senior Engineer with 11 years of development experience, specializing in cloud infrastructure, Kubernetes orchestration, and AI-powered operational tools. Having led an AKS migration for a 400+ tenant SaaS platform, he combines deep technical expertise with business operations experience to build systems that solve real problems.
 
 **Areas of Expertise:**
 - Azure infrastructure (AKS, Application Gateway, AGIC, YARP)

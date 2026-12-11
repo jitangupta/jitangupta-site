@@ -40,6 +40,8 @@ That problem started this Azure Kubernetes Service (AKS) migration. The migratio
 
 **What's a POC:** Per-tenant versioning, meaning the tenant-based auth check and routing. It was tested in lower environments.
 
+**How to read this:** Headings marked (POC) cover per-tenant versioning, tested in lower environments only. Everything else describes what runs in production.
+
 **Plan vs Production:** This was first written while the changes were still on their way to production, so it reads as the plan we made. Where production turned out differently, it says so. The biggest differences: an Istio gateway took the place of App Gateway, AGIC and YARP, and observability runs on Grafana's stack instead of Azure's tools.
 
 ---
@@ -266,8 +268,6 @@ tenants:
 
 ### Decision 4: Why App Gateway + AGIC for the POC?
 
-> **Update:** This was our reasoning for the POC. Production uses an Istio gateway.
-
 **The Core Question:** Why not use Kubernetes Ingress controllers like NGINX?
 
 **The Answer:** Because we needed Azure-native integration and dynamic service discovery.
@@ -289,9 +289,7 @@ tenants:
 
 ---
 
-## The Architecture: Two Routing Patterns
-
-> **Status: POC, tested in lower environments only.** The routing below is the POC design, built with AGIC and YARP. Production ingress runs on an Istio gateway.
+## The Architecture: Two Routing Patterns (POC)
 
 The architecture uses different routing strategies for tenant UI apps versus backend API services. This hybrid approach optimizes for each workload type.
 
@@ -404,9 +402,9 @@ Without observability, you're flying blind.
 
 ---
 
-## Early Wins: Validation Before Production
+## Results
 
-Before any production tenant moved, the lower environments gave us a way to validate the architectural decisions.
+What the migration and the lower-environment tests showed.
 
 ### 1. Infrastructure Cost: Savings Expected, Not Yet Measured
 
@@ -467,9 +465,7 @@ With VMs, it was all-or-nothing. Kubernetes lets you send a small share of traff
 
 **Business Impact:** Sales can promise "your environment will be ready tomorrow" instead of "give us 2-3 weeks."
 
-### 4. Blast Radius Control: Version Isolation
-
-> **Status: POC, tested in lower environments only.** This is what we saw there.
+### 4. Blast Radius Control: Version Isolation (POC)
 
 **The Test:** We intentionally introduced a null reference exception in v3.2 of the auth-api service.
 
@@ -578,9 +574,7 @@ helm install demodeck . \
 - **Regional Overrides:** Different database endpoints, registry locations
 - **Single Source of Truth:** All config in Git, version-controlled
 
-### Multi-Version Values Structure
-
-> **Status: POC, tested in lower environments only.** This is how the chart supports it.
+### Multi-Version Values Structure (POC)
 
 ```yaml
 versions:        # several versions enabled side by side
@@ -645,9 +639,7 @@ The same Helm chart and GitOps workflow manages all regions with different scale
 
 ---
 
-## Release and Upgrade Process: Phased Rollout Strategy
-
-> **Status: POC, tested in lower environments only.** This is the release process designed for it.
+## Release and Upgrade Process: Phased Rollout Strategy (POC)
 
 In this design, new releases don't go directly to all tenants. A phased approach balances innovation speed with enterprise stability requirements.
 
@@ -1045,71 +1037,20 @@ The plan was built on Azure's tools. Production runs on Grafana's stack, which i
 | Metrics | Prometheus (agent mode) | Mimir | Grafana |
 | Logs | Fluent Bit | Loki | Grafana |
 
+**Result:** Weekly production alert messages dropped from about 270 to under 25 once the alerts were tuned to what people act on.
+
 Slicing by tenant version was part of the multi-version design, so it belongs to the POC.
 
 ---
 
-## The Rollout Plan We Worked From
+## The Order We Migrated In
 
-This is the plan as we wrote it in December 2025, before production cutover. The migration is now complete, but the order of the phases is the part worth borrowing.
+The order of the phases is the part worth borrowing. We wrote this plan in December 2025, before the production cutover.
 
-### Phase 1: Observability Hardening
-
-**Goal:** Don't migrate to production until we can see everything.
-
-**Tasks:**
-- Complete Application Insights setup for all 14 services
-- Build custom dashboards for tenant/version visibility
-- Set up alerts for critical metrics (error rate, latency, pod crashes)
-- Load test multi-version routing under realistic traffic
-- Document runbooks for common issues
-
-**Success Criteria:** We can answer "which tenants on v3.X are experiencing Y problem" in under 2 minutes.
-
-### Phase 2: GitOps Automation
-
-**Goal:** Remove manual kubectl commands from deployments.
-
-**Tasks:**
-- Migrate all Helm values to Git repository
-- Configure ArgoCD auto-sync for all applications
-- Build CI/CD pipeline for Helm chart validation
-- Implement automated tenant onboarding workflow
-- Create automated rollback triggers based on health checks
-
-**Success Criteria:** Zero kubectl apply commands needed for normal operations.
-
-### Phase 3: Team Training
-
-**Goal:** Ensure team can operate Kubernetes confidently. Kubernetes isn't VMs, so training comes before the production migration.
-
-**Training Modules:**
-- Kubernetes fundamentals (pods, services, deployments)
-- Helm chart anatomy and customization
-- GitOps workflow and ArgoCD UI
-- Log analysis in Azure Monitor
-- Incident response procedures
-- Tenant upgrade/rollback procedures
-
-**Success Criteria:** Any team member can troubleshoot common issues without escalation.
-
-### Phase 4: Production Migration
-
-**Goal:** Move all tenants from VMs to AKS with zero downtime.
-
-**Migration Strategy:**
-1. **Pilot:** A few small, low-risk tenants
-2. **Early adopters:** Medium-sized tenants
-3. **Bulk migration:** Remaining tenants in batches
-4. **Decommission VMs:** After a period of stability
-
-**Risk Mitigation:**
-- Parallel run: Keep VMs operational during migration
-- Quick rollback: DNS-level switch back to VMs if issues
-- Gradual traffic shift: 10% → 50% → 100% over 48 hours per tenant
-- 24/7 on-call during migration windows
-
-**Success Criteria:** All tenants migrated, zero customer-impacting incidents, VM infrastructure decommissioned.
+1. **Observability first.** Don't move production until you can see it: dashboards by tenant and version, alerts on error rate, latency and pod crashes, and runbooks for common issues. The test is answering "which tenants on v3.X have problem Y" in under 2 minutes.
+2. **GitOps automation.** Helm values in Git, ArgoCD auto-sync, and no manual `kubectl apply` for normal operations.
+3. **Team training.** Kubernetes isn't VMs. Hands-on practice on real scenarios came before the production migration.
+4. **Production migration, in waves.** A few small low-risk tenants, then medium-sized ones, then the rest in batches. VMs stayed running in parallel with a DNS-level switch back, and traffic shifted gradually per tenant. VMs were decommissioned only after a stable period.
 
 ---
 
@@ -1211,9 +1152,7 @@ resources:
 
 **The Order Matters:** Monitor and learn first. Optimization comes after.
 
-### 8. Database-Driven Routing Enables Instant Rollbacks
-
-> **Status: POC, tested in lower environments only.** The lesson comes from testing there.
+### 8. Database-Driven Routing Enables Instant Rollbacks (POC)
 
 **The Insight:** Tenant version configuration in the database (not Helm) enables zero-downtime version switches.
 
@@ -1231,9 +1170,7 @@ UPDATE tenants SET version = '3.1' WHERE tenant_id = 'problematic-tenant';
 
 **Trade-Off:** Database is now critical infrastructure for routing. We compensate with high availability and monitoring.
 
-### 9. Phased Rollouts Protect Enterprise Revenue
-
-> **Status: POC, tested in lower environments only.** This is the reasoning behind the design.
+### 9. Phased Rollouts Protect Enterprise Revenue (POC)
 
 **The Lesson:** Not all tenants are created equal. Risk tolerance varies.
 
