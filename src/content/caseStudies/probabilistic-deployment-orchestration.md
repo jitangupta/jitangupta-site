@@ -590,7 +590,7 @@ If your team is building in this space — applied AI on top of real infrastruct
 
 **Let's Connect:**
 - Website: [jitangupta.com](https://jitangupta.com)
-- GitHub: [github.com/jitangupta](https://github.com/jitangupta) *(full source code coming soon)*
+- GitHub: [github.com/jitangupta](https://github.com/jitangupta)
 - LinkedIn: [linkedin.com/in/jitangupta](https://linkedin.com/in/jitangupta)
 
 ---
@@ -701,9 +701,6 @@ var searchResults = await _qdrantClient.SearchAsync(
 
 ## Additional Resources
 
-- **Source Code:** GitHub repository (coming soon)
-- **Demo Video:** YouTube walkthrough (coming soon)
-- **Technical Documentation:** Full API reference and deployment guide
-- **Case Studies:** Real-world implementation examples (anonymous)
+- **Source Code:** [github.com/jitangupta/ai-release-orchestration](https://github.com/jitangupta/ai-release-orchestration)
 
 Working on similar deployment challenges? **[I'd love to hear about it](/contact)**.
