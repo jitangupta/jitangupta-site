@@ -88,7 +88,7 @@ All color classes defined in lines 1-71. Key find/replace rules:
 | `/learn` | **Delete** — redundant |
 | `/migration-approach` | **Delete** — old consulting |
 | `/enterprise-migration-consultation` | **Delete** — old consulting |
-| `/self-notes` | **Remove from public nav** — keep files |
+| `/self-notes` | **Deleted** — unused command cheat sheets |
 | `/privacy-policy` | **Keep** |
 | `/terms-of-use` | **Keep** |
 

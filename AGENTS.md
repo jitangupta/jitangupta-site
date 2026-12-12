@@ -116,7 +116,7 @@ Prefer updating data over hardcoding repeated cards into pages.
 - Reuse existing images and assets where possible, including the profile photo
 - Run `npm run build` before finishing meaningful site changes
 - Check responsive behavior for homepage, builds, about, and contact changes
-- Do not delete self-notes or private content unless explicitly asked; keep it out of public navigation
+- Do not delete private content unless explicitly asked; keep it out of public navigation
 
 ## Repo Constants
 

@@ -38,7 +38,7 @@ The premise is simple: **AI-generated code is plausible by default, but not corr
 - Tech leads writing review guidelines for AI-assisted work
 - Engineering managers worried about quality regressions from AI adoption
 
-**Last updated:** May 2026 by [Jitan Gupta](/about), Mumbai-based AI adoption practitioner.
+**Last updated:** May 2026 by [Jitan Gupta](/about), Mumbai-based platform engineer.
 
 ## The five checks
 

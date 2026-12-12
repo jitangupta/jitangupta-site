@@ -49,7 +49,7 @@ This page is a living guide for Indian engineering teams and individual engineer
 - Indian developers comparing Claude Code, Cursor, and GitHub Copilot
 - Anyone who has tried Claude Code casually and wants a proper workflow
 
-**Last updated:** May 2026 by [Jitan Gupta](/about), Mumbai-based AI adoption practitioner.
+**Last updated:** May 2026 by [Jitan Gupta](/about), Mumbai-based platform engineer.
 
 ## What you will actually get out of this guide
 

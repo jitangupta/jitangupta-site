@@ -84,7 +84,7 @@ Several critical decisions shaped the migration approach:
 - **Custom Identity Server Implementation**: Rather than adopting a third-party identity provider that required complex data migration, I created a centralized identity layer. This layer is built on our newly migrated authentication service.
 - **Code Rebuild vs. Refactor**: We rebuilt the authentication service while preserving existing interfaces, ensuring dependent systems remained unaffected. This allowed us to modernize the core without disrupting external integrations.
 
-<img src="/case-study/User management-architecture-refactor-rebuild.png" class="p-5 bg-white rounded-2xl mt-2" />
+<img src="/case-study/User management-architecture-refactor-rebuild.png" alt="Architecture diagram: the authentication service is rebuilt and the user management API refactored out of the legacy Membership code. Both use the existing tenant database tables, and moving to the Microsoft Identity schema was rejected." class="p-5 bg-white rounded-2xl mt-2" />
 
 ## Migration Roadmap
 The migration plan included:

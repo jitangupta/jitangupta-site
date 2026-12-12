@@ -195,4 +195,4 @@ The harness, runbook, 88 test cases, fixtures, and result logs from the PromptMa
 
 ---
 
-*Written by [Jitan Gupta](/about) — Mumbai-based AI adoption practitioner. Everything on this site comes from real shipped work.*
+*Written by [Jitan Gupta](/about) — Mumbai-based platform engineer. Everything on this site comes from real shipped work.*
