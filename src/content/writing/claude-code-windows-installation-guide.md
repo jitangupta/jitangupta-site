@@ -1,5 +1,5 @@
 ---
-title: 'How to Install Claude Code on Windows: Complete WSL Setup Guide 2025'
+title: 'How to Install Claude Code on Windows: Complete WSL Setup Guide'
 titleTag: 'A Complete Guide'
 description: 'Learn how to install Claude Code on Windows using WSL. Complete step-by-step guide covering prerequisites, Node.js setup, authentication, IDE integration, and troubleshooting common Windows issues.'
 pubDate: '26 June 2025'
