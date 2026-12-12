@@ -52,6 +52,18 @@ const csMeta: Record<string, CsMeta> = {
     ],
     lesson: "Decide what's worth shipping before you size storage. Dropping useless logs at the edge is cheaper than storing and indexing them.",
   },
+  "first-weeks-kubernetes-production-aks": {
+    year: "2026",
+    domain: "Production operations",
+    tags: ["AKS", "Kubernetes", "Node patching", "Alerting"],
+    metrics: [
+      { k: "Alerts, first week", v: "~270" },
+      { k: "Alerts, 2 months in", v: "6–25/wk" },
+      { k: "Patching window", v: "24h → 6h" },
+      { k: "In production", v: "2026" },
+    ],
+    lesson: "A node patch is a failure you can schedule. Set disruption budgets before the first one, not after the alerts.",
+  },
   "university-credit-system-migration": {
     year: "2021 — 2024",
     domain: "Higher ed",
@@ -78,11 +90,9 @@ const csMeta: Record<string, CsMeta> = {
   },
 };
 
-const order = Object.keys(csMeta);
-
 const caseStudies = allCaseStudies
   .filter((cs) => !cs.data.draft && csMeta[cs.id])
-  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <PaperLayout title={title} description={description}>

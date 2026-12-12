@@ -27,16 +27,19 @@ const publicBuilds = [
   { name: "5-Check", detail: "The pre-merge check I run on AI-generated code before it lands on main.", href: "/frameworks/#five-check" },
 ];
 
-// Key order sets the display order on the home page.
+// Only case studies listed here appear on the home page, newest first.
 const csYears: Record<string, string> = {
   "multi-tenant-aks-migration": "2025",
   "regional-observability-hubs-aks": "2026",
+  "first-weeks-kubernetes-production-aks": "2026",
   "user-management-migration": "2024",
   "probabilistic-deployment-orchestration": "2025",
   "university-credit-system-migration": "2021 — 2024",
 };
 
 const csBriefs: Record<string, string> = {
+  "first-weeks-kubernetes-production-aks":
+    "Node patching, startup order and disruption budgets: what broke after moving to AKS, and the settings that fixed it.",
   "regional-observability-hubs-aks":
     "A hub per region for logs, metrics and alerts, with data staying where it was produced. Weekly production alert messages dropped by more than 90%.",
   "probabilistic-deployment-orchestration":
@@ -51,10 +54,7 @@ const csBriefs: Record<string, string> = {
 
 const homepageCaseStudies = caseStudies
   .filter((cs) => csYears[cs.id])
-  .sort(
-    (a, b) =>
-      Object.keys(csYears).indexOf(a.id) - Object.keys(csYears).indexOf(b.id),
-  );
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <PaperLayout title={homeTitle} description={homeDescription}>

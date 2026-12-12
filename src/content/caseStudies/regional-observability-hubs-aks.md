@@ -144,11 +144,11 @@ The lower-environment hub has alerting turned off on purpose. Alerts there would
 
 **After go-live,** I fixed one source of noise per week:
 
-1. **The first node patching run produced a flood of alerts.** I shortened the maintenance window and added Pod Disruption Budgets for the tenant-facing APIs, so patching couldn't take all their replicas down at once.
+1. **The first node patching run produced a flood of alerts.** I shortened the maintenance window and added a Pod Disruption Budget for the shared API, so patching couldn't take all its replicas down at once.
 2. **Services crashed when an API they depend on wasn't ready yet.** I added a startup wait for that API. Alerts dropped the following week.
 3. **Patching still produced some alerts, fewer than before.** I added a patch-window alert: anything that fires inside the patching window now goes out as one summary report instead of many separate alerts.
 
-After these changes, weekly production alert messages were down by more than 90% from launch week. That figure is an estimate from replaying the Alertmanager routing over the alert history.
+After these changes, weekly production alert messages were down by more than 90% from launch week. That figure is an estimate from replaying the Alertmanager routing over the alert history. The Kubernetes side of these fixes is in [the first weeks in production](/case-studies/first-weeks-kubernetes-production-aks/).
 
 Staging is still noisy. A single workload stuck in an out-of-memory loop accounts for a large share of staging alerts. Fixing that one workload is the biggest remaining win, and it's a good reminder that noise usually comes from a few sources, not many.
 
