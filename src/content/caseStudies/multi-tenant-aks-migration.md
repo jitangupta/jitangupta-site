@@ -24,6 +24,8 @@ fitFacts: "Migration of a multi-tenant SaaS to Azure Kubernetes Service (AKS) fo
 aiBridge: "Today I'd use AI to automate the tenant-by-tenant migration validation. Back then, we did it manually."
 ---
 
+> *First written in December 2025, while the migration was still on its way to production. For what happened after go-live, see [First weeks of Kubernetes in production](/case-studies/first-weeks-kubernetes-production-aks/) and [Regional observability hubs](/case-studies/regional-observability-hubs-aks/).*
+
 ## Executive Summary
 
 When your biggest enterprise customer refuses to upgrade because the new release doesn't benefit them, but your infrastructure forces all tenants onto the same version, you're stuck. This is the multi-version multi-tenant problem that every B2B SaaS company with enterprise customers eventually faces.
