@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import AskYourAI from '../components/AskYourAI.astro';
+import { buildCaseStudyPrompt } from '../data/fitCheck';
 
 type Heading = { depth: number; slug: string; text: string };
 type Props = CollectionEntry<'caseStudies'>['data'] & { headings?: Heading[] };
@@ -9,7 +11,7 @@ type Props = CollectionEntry<'caseStudies'>['data'] & { headings?: Heading[] };
 const {
   pageTitle, seoTitle, summary, description, pubDate, updatedDate, heroImage, articleTag, stats,
   aiBridge, testimonial, testimonialAuthor, testimonialAuthorTitle, testimonialAuthorCompany,
-  headings = [],
+  headings = [], fitCheck, fitFacts,
 } = Astro.props;
 
 const lede = summary ?? description;
@@ -17,6 +19,21 @@ const sections = headings.filter((h) => h.depth === 2);
 const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' });
 const published = dateFmt.format(pubDate);
 const updated = updatedDate ? dateFmt.format(updatedDate) : null;
+
+const fitPrompt = fitCheck && fitFacts
+  ? buildCaseStudyPrompt(new URL(Astro.url.pathname, Astro.site).href, fitFacts)
+  : null;
+
+// The compact "Ask your AI" row belongs at the end of the Executive Summary section.
+// Pages without that section show it under the intro paragraph instead.
+const articleHtml = await Astro.slots.render('default');
+const summaryStart = articleHtml.search(/<h[23][^>]*id="executive-summary"/);
+const nextSection = summaryStart === -1 ? -1 : articleHtml.indexOf('<h2', summaryStart + 1);
+const hasSummary = nextSection !== -1;
+const summaryHtml = hasSummary
+  ? articleHtml.slice(0, nextSection).replace(/<hr\s*\/?>\s*$/, '')
+  : '';
+const bodyHtml = hasSummary ? articleHtml.slice(nextSection) : articleHtml;
 ---
 
 <!doctype html>
@@ -529,6 +546,7 @@ const updated = updatedDate ? dateFmt.format(updatedDate) : null;
         text-wrap: balance;
       }
     </style>
+    <noscript><style is:inline>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>
 
   <body>
@@ -547,6 +565,7 @@ const updated = updatedDate ? dateFmt.format(updatedDate) : null;
           </div>
           <h1>{pageTitle}</h1>
           <p class="lede" style="margin-top: 22px;">{lede}</p>
+          {fitPrompt && !hasSummary && <AskYourAI prompt={fitPrompt} placement="top" />}
           <div class="hero-meta">
             <span>{published}{updated && ` · Updated ${updated}`}</span>
             <span id="total-read">&nbsp;</span>
@@ -576,7 +595,7 @@ const updated = updatedDate ? dateFmt.format(updatedDate) : null;
       {testimonial && (
         <section class="quote-band">
           <div class="wrap reveal">
-            <span class="eyebrow">What the client said</span>
+            <span class="eyebrow">What engineering leadership said</span>
             <blockquote style="margin-top: 20px;">“{testimonial}”</blockquote>
             {testimonialAuthor && (
               <cite>{testimonialAuthor} — {testimonialAuthorTitle}, {testimonialAuthorCompany}</cite>
@@ -594,7 +613,9 @@ const updated = updatedDate ? dateFmt.format(updatedDate) : null;
                 <button class="ctrl-btn" id="expand-all" type="button">Expand all</button>
               </div>
               <article class="prose" id="cs-article">
-                <slot />
+                <Fragment set:html={summaryHtml} />
+                {fitPrompt && hasSummary && <AskYourAI prompt={fitPrompt} placement="top" />}
+                <Fragment set:html={bodyHtml} />
               </article>
             </div>
 
@@ -625,6 +646,7 @@ const updated = updatedDate ? dateFmt.format(updatedDate) : null;
               <a class="btn" href="/contact">Get in touch</a>
             </div>
           </div>
+          {fitPrompt && <AskYourAI prompt={fitPrompt} placement="bottom" />}
         </div>
       </section>
 
@@ -636,12 +658,13 @@ const updated = updatedDate ? dateFmt.format(updatedDate) : null;
           <div>
             <a class="brand" href="/"><img src="/JitanGupta%20Logo.png" alt="Jitan Gupta" style="height:44px;width:auto;display:block;mix-blend-mode:multiply;" /></a>
             <p class="body" style="font-size:14.5px; max-width: 42ch; margin-top: 12px;">
-              Engineer building AI infrastructure and developer tooling, in public. Mumbai, India.
+              Platform engineer for cloud, Kubernetes and AI. Mumbai, India.
             </p>
           </div>
           <div>
             <h4>Sitemap</h4>
             <ul>
+              <li><a href="/services">Services</a></li>
               <li><a href="/builds">Builds</a></li>
               <li><a href="/frameworks">Frameworks</a></li>
               <li><a href="/case-studies">Case studies</a></li>

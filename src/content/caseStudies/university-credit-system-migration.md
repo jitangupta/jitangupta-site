@@ -2,7 +2,7 @@
 title: 'University Credit System Modernization'
 pageTitle: 'How We Rebuilt a University’s Legacy Credit System with Cloud-Native Architecture – and Improved Deployment Frequency by 300%'
 seoTitle: 'Legacy to Cloud: How We Rebuilt a University Credit System and Improved Deployment Frequency by 300%'
-summary: 'We helped a leading North American university modernize its outdated credit evaluation system by rebuilding it as a scalable, mobile-friendly, cloud-native platform using .NET Core, Angular, and Azure.'
+summary: 'We modernized a leading North American university’s outdated credit evaluation system by rebuilding it as a scalable, mobile-friendly, cloud-native platform using .NET Core, Angular, and Azure.'
 description: 'Case study: Discover how we replaced three monolithic WebForms applications with a unified .NET Core and Angular platform hosted on Azure, boosting usability, scalability, and performance for a university’s mission-critical credit system.'
 pubDate: '24 Apr 2025'
 heroImage: '/case-study/credit-management/Credit Management System banner.png'
@@ -23,19 +23,21 @@ stats:
   - percentage: "300%"
     description: "Improved deployment frequency with CI/CD, Docker, and AKS replacing manual IIS releases."
 draft: false
+fitCheck: false
+fitFacts: "Rebuilt three legacy apps into one .NET Core and Angular microservices system on AKS, for a North American university. Took over the backend at 10% completion with no documentation and led a 3-engineer team to production. Others owned the infrastructure, including AKS, Kong, Helm and ArgoCD. 40% better usability, 45% less maintenance, 300% more frequent deploys."
 aiBridge: "Legacy modernization at its messiest. The kind of system complexity where AI-generated code breaks on day one if you don't understand the domain."
 ---
 [comment]:<> (Jitan’s leadership was instrumental in turning around our legacy system. His structured approach (starting with thorough documentation and ending with a fully modern cloud-native platform) helped us deliver better experiences for students, evaluators, and administrators.)
 
-## Client Context
-A mid-sized North American university was running a fragmented credit evaluation system: three disconnected apps, manual workflows, and no mobile support. Stakeholders were aware the system needed modernization to improve scale and student experience but needed support translating that vision into a clear execution plan.
+## Project Context
+A leading North American university was running a fragmented credit evaluation system: three disconnected apps, manual workflows, and no mobile support. Stakeholders were aware the system needed modernization to improve scale and student experience but needed support translating that vision into a clear execution plan.
 
 ## The Fire Drill: Taking Over Mid-Crisis
 I was part of another project when some lead engineers left the organization, and the project hung in between. Some senior members (Director of Engineering, Product Managers, aka stakeholders) with whom I had already worked. They assigned me the backend of the project to lead. 
 I was happy for the opportunity and furious due to:
 - Limited product knowledge 
 - There wasn’t any documentation
-- People had worked for a few months, but there wasn’t any noticeable progress visible to stakeholders.
+- People had worked for a few months, but there wasn’t any noticeable progress visible to stakeholders. The migration was about 10% complete.
 
 Though a junior engineer was working on it.
 
@@ -51,6 +53,7 @@ And I started with documenting the first module and proposed plans of execution 
 - Present it to stakeholders to gain confidence before we migrate. Sometimes Agile helps a lot.
 - Once approved, I extracted the backend part from the documentation and converted it into small Jira tasks along with an epic for each module. The Frontend Engineering Manager did his part of the work.
 - The tasks were assigned to other backend engineers while I was focusing on documenting other modules.
+- I led a team of 3 engineers on the backend through to the production release.
 - Within 3 weeks, the documentation was completed, the development of the first module got completed, and APIs were ready for frontend integration.
 
 <div class="text-center mb-5 mt-2">
@@ -67,9 +70,11 @@ The existing apps and services were deployed in IIS inside a VM in Azure. 
 
 With Migration, we used Micro Service Architecture and built a cloud-native app using roles and permissions by unifying a single client-facing app used by all types of users (Students, Evaluators and Admins).
 
-We used a CI/CP pipeline with Docker and deployed the application inside AKS.
+We used a CI/CD pipeline with Docker and deployed the application inside AKS.
 
-Other tools like Kong API Gateway, Helm-chart to store built docker images, and ArgoCD to view the Deployed Pods were used.
+Docker images were stored in a container registry and deployed to AKS with Helm charts. ArgoCD kept the cluster in sync with the configuration in Git and showed the state of the deployments, and Kong was the API gateway.
+
+The DevOps and infrastructure side was not mine on this project: I led the backend. I did learn how the pieces fit together, and I have since implemented most of these concepts at my current company.
 
 ## What Changed: Tech, Usability, Delivery Speed
 
@@ -78,7 +83,7 @@ This migration was a huge jump in tech stack, system usability and delivery spee
 - When we shifted from IIS inside the VM to Azure Kubernetes Service (AKS), scalability improved. The system became fault-tolerant.
 - We cut the tech debt and improved system performance by utilizing AKS, SPA and microservices.
 - Integration of the ELK stack helped us during and after migration to track the error handling and with system optimizations.
-- DevOps utilization at full potential with the help of Jenkins, Helm chart, KONG, Argocd, and AKS. Though they were out of my reach at the moment of modernization.
+- Jenkins, Helm, Kong, ArgoCD and AKS, set up by others, took releases from manual steps to a pipeline.
 
 **Before → VM, IIS, 3 apps**
 <div class="text-center mb-5 mt-2">
@@ -108,5 +113,5 @@ This migration was a huge jump in tech stack, system usability and delivery spee
 - Technical modernization creates opportunities for business process improvements.
 - I am grateful that stakeholders involved me in discussions that aligned me with business goals.
 
-Facing similar migration challenges? **[Let's discuss your architecture](#contact)**.
+Facing similar migration challenges? **[Let's discuss your architecture](/contact/)**.
 

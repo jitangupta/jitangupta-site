@@ -1,51 +1,72 @@
-# Jitan Gupta — AI Adoption Practitioner
+# Jitan Gupta
 
-## Who I Am
+> Platform engineer for cloud, Kubernetes, and AI. Eleven years of production software, including a zero-downtime migration of a 400+ tenant SaaS from Azure VMs to AKS and an identity platform serving 50K+ daily authentications. Now building AI on top of that platform: a RAG proof of concept for release planning, MCP servers, and agents. Based in Mumbai, India, working remotely with teams worldwide.
 
-Senior Platform Engineer with 10+ years of enterprise software experience. I help teams and individuals adopt AI tools responsibly — practically, without hype, and in ways that stick in daily work.
+## Services
 
-Based in Mumbai. Teaching globally through YouTube, open source, and written guides.
+- Kubernetes migration: moving workloads from VMs to Kubernetes (AKS, EKS, OKE) without downtime, with a rollback path planned from day one.
+- Observability: centralized metrics, logs, and alerting with Grafana, Loki, and Mimir, tuned so alerts get acted on.
+- AI on your platform: RAG pipelines, MCP servers, and agents running on your own cloud infrastructure.
+- Engagements start with an assessment, then a plan, a reversible build, and handover documentation.
+- Details of each service: [Services](https://jitangupta.com/services/)
+- Start a conversation: [Contact](https://jitangupta.com/contact/)
 
-## What I Focus On
+## About
 
-- **AI-Assisted Development:** How engineering teams can use AI tools without losing code quality or architectural control
-- **AI for Non-Technical Professionals:** Document automation, workflow optimization, and task management using AI — no coding required
-- **Responsible Adoption:** When to use AI, when not to, and how to evaluate tools without getting locked into vendor hype
+- Current role (2024 to present): Senior Engineer on a 400+ tenant B2B SaaS platform, moved from the application side to platform and infrastructure.
+- In that role: took the move from Azure VMs to AKS from his own proof of concept to production; built centralized observability with Grafana, Loki, and Mimir that cut weekly production alert messages from about 270 to under 25; works with Terraform, Helm, and Istio.
+- Eleven years shipping production software: mostly .NET full stack, then Kubernetes, Azure, and platform engineering.
+- Before tech: ran a general store for 5 years, then co-founded two startups, one of which reached 30K monthly active users. That gives a business and operations view of engineering trade-offs.
+- Teaches in public through YouTube tutorials in Hinglish (Hindi and English) on AI tools, Kubernetes, and cloud engineering.
+- Full history: [About](https://jitangupta.com/about/)
 
-## Background
+## Current AI focus
 
-- 12 years running a general store before entering tech (operations mindset)
-- 9+ years as a .NET developer and platform engineer: multi-tenant SaaS, Kubernetes migrations (400+ tenants), identity platforms (50K+ daily authentications), Azure cloud infrastructure
-- 5 startup attempts (2018–2022), one scaled to 30K monthly active users
-- Now: building AI tools in public and teaching through YouTube and open source; open to full-time Forward Deployed / Applied AI / AI Platform Engineering roles (globally remote, or relocation with visa sponsorship)
+- AI on the platform: RAG, agents, and agent workflows
+- MCP servers
+- AI-assisted development with quality controls, including the 5-Check pre-merge framework for AI-generated code
+- RAG experiments in a homelab
 
-## Key Differentiator
+## Case studies
 
-Not a prompt influencer. A decade of production engineering — systems where downtime costs real money, shortcuts create incidents. That's the lens on AI adoption: not everything needs AI, and the things that do need it done carefully.
+- [Zero-Downtime Migration to AKS for 400+ Tenants](https://jitangupta.com/case-studies/multi-tenant-aks-migration/): Moved 14 microservices of a multi-tenant SaaS from Azure VMs to Azure Kubernetes Service. Complete: all 400+ tenants run in production, with zero downtime per tenant. Per-tenant versioning was proven in a YARP-based POC in lower environments. Helm and ArgoCD GitOps across multiple regions; tenant onboarding cut from weeks to 30 minutes.
+- [Regional observability hubs on AKS](https://jitangupta.com/case-studies/regional-observability-hubs-aks/): Centralized logs, metrics and alerts across multiple regions under data residency rules, with Prometheus in agent mode, Fluent Bit, Mimir, Loki and Grafana in hub-and-spoke layouts. Live in production; weekly production alert messages dropped by more than 90% after launch (estimated from alert history).
+- [First weeks of Kubernetes in production](https://jitangupta.com/case-studies/first-weeks-kubernetes-production-aks/): What broke under AKS node patching and what fixed it: a shorter patching window, init containers, Pod Disruption Budgets, topology spread and a maintenance window in alerting. Production alert messages went from about 270 in the first week to 6-25 a week two months in (estimated from alert history).
+- [AI-Powered Release Orchestration for Multi-Tenant SaaS](https://jitangupta.com/case-studies/probabilistic-deployment-orchestration/): Working end-to-end proof of concept built in a homelab on modeled data, not in production. A RAG pipeline (Azure AI Foundry, Azure OpenAI, Qdrant) decides which tenants need a release, wired into Helm and ArgoCD. Designed to cut release planning from about 2 hours to 10 minutes; the ~$5K yearly saving for 400 tenants is modeled, not measured.
+- [Custom ASP.NET Identity Migration](https://jitangupta.com/case-studies/user-management-migration/): Moved a multi-tenant user management system off the deprecated Microsoft Membership framework to a custom-built ASP.NET Identity on .NET Core, hosted on Azure App Service. Serves 50K+ daily authentications with no forced password resets and no data lost. Documents two production incidents: a username and email mismatch across tenants, handled with a planned rollback and a full log-based root cause analysis, and a noisy-neighbor slowdown fixed by loading only role names in EF Core.
+- [University Credit System Rebuild](https://jitangupta.com/case-studies/university-credit-system-migration/): Took over a stalled migration at 10% completion with no documentation and led a 3-engineer team to production. Merged three legacy portals into one .NET Core and Angular microservices system on AKS. Deployment frequency up 300%.
 
-## Content & Platforms
+## Builds
 
-- YouTube (@jitangupta) — tutorials in Hinglish (Hindi + English) on AI tools, Kubernetes, cloud engineering
-- GitHub (github.com/jitangupta) — open source tools: Cowork Boilerplate, File Safety Guard, Content Board
-- jitangupta.com — case studies, articles, builds showcase
+All open source on [GitHub](https://github.com/jitangupta). Full list: [Builds](https://jitangupta.com/builds/)
 
-## Case Studies (Enterprise Engineering)
+- [PromptMate](https://jitangupta.com/promptmate/): Live Chrome extension that adds a prompt library sidebar to ChatGPT, Claude, DeepSeek, and Kimi, with Google Drive sync and no backend.
+- [Agent QA Harness](https://github.com/jitangupta/agent-qa-harness): Template for using AI agents as browser QA operators. Used for PromptMate QA: 86 test cases across 18 categories.
+- [cb-mcp-server](https://github.com/jitangupta/cb-mcp-server): MCP server connecting Content Board to Claude, built episode by episode on YouTube. Runs locally and is used weekly.
+- [Content Board](https://github.com/jitangupta/content-board): YouTube content management PWA (React, Firebase), used daily.
+- [Cowork Boilerplate](https://github.com/jitangupta/cowork-boilerplate): Folder-based workflow templates for Claude desktop. A template, not production software.
+- [File Safety Guard](https://github.com/jitangupta/file-safety-guard): Claude Code plugin that prevents accidental file deletion and overwrites during AI-assisted development.
+- [jitangupta.com](https://github.com/jitangupta/jitangupta-site): This site, built with Astro and Tailwind CSS.
 
-- Zero-Downtime Migration to AKS for 400+ Tenants (22% cost reduction)
-- AI-Powered Release Orchestration for Multi-Tenant SaaS (working RAG POC; cuts upgrade planning from 2 hours to 10 minutes, ~$17K modeled annual savings)
-- Legacy University Credit System modernized to cloud-native (300% deployment-frequency improvement)
-- User Management migration from Microsoft Membership to Azure (zero downtime)
+## Writing
 
-## Open Source Projects
+- [The IDE Is Escaping the Codebase](https://jitangupta.com/writing/the-ide-is-escaping-the-codebase/)
+- [Production-Safe AI Code: A 5-Check Framework Before You Ship](https://jitangupta.com/writing/production-safe-ai-code/)
+- [Evals and Golden Sets: Notes From Building My First Eval Harness](https://jitangupta.com/writing/evals-and-golden-sets/)
+- [The Testability Seam: Making State-Gated UI Testable by AI Agents](https://jitangupta.com/writing/agent-testability-seam-pattern/)
+- [Identity Server Jargon and Related Terminology](https://jitangupta.com/writing/identity-server-terminology/)
+- [Claude Code Training in India: A Practical Guide in Hinglish](https://jitangupta.com/writing/claude-code-hinglish/)
+- [How to Install Claude Code on Windows](https://jitangupta.com/writing/claude-code-windows-installation-guide/)
+- Frameworks (5-Check, AI-Assisted Development Loop): [Frameworks](https://jitangupta.com/frameworks/)
 
-- **Cowork Boilerplate** — folder-based AI workflow automation for Claude Cowork
-- **File Safety Guard** — plugin preventing accidental file deletion in AI-assisted development
-- **Content Board** — YouTube content management PWA
+## Speaking
+
+Practitioner talks, hands-on workshops, and panels on MCP, agent architecture, and AI-assisted development workflows. Invitations: [Contact](https://jitangupta.com/contact/)
 
 ## Contact
 
 - Email: hi@jitangupta.com
 - Site: https://jitangupta.com
-- YouTube: https://www.youtube.com/@jitangupta
 - LinkedIn: https://www.linkedin.com/in/jitangupta/
 - GitHub: https://github.com/jitangupta
+- YouTube: https://www.youtube.com/@jitangupta

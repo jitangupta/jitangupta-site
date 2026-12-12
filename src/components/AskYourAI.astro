@@ -1,0 +1,41 @@
+---
+import AskAiButtons from "./AskAiButtons.astro";
+
+interface Props {
+  prompt: string;
+  placement: "top" | "bottom";
+}
+
+const { prompt, placement } = Astro.props;
+const subject = "this case study";
+---
+
+{placement === "top" ? (
+  <aside class="ask-top" aria-label="Ask your AI about this case study">
+    <span class="ask-top-label">Short on time? Ask your AI if this applies to you:</span>
+    <AskAiButtons prompt={prompt} location="cs-top" subject={subject} compact />
+  </aside>
+) : (
+  <div class="ask-bottom">
+    <h3>Does this apply to your problem?</h3>
+    <p>Your AI reads this case study, asks about your situation, and tells you what carries over and what doesn't.</p>
+    <AskAiButtons prompt={prompt} location="cs-bottom" subject={subject} />
+  </div>
+)}
+
+<style>
+  .ask-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin: 24px 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .ask-top-label { font-size: 14.5px; color: var(--ink); }
+  .ask-bottom { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--hairline); }
+  .ask-bottom h3 { font-size: 18px; letter-spacing: -0.015em; margin-bottom: 8px; }
+  .ask-bottom p { color: var(--ink-2); font-size: 15px; max-width: 60ch; margin-bottom: 24px; }
+</style>

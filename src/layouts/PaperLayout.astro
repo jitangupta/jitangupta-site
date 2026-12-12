@@ -244,6 +244,7 @@ const { title, description } = Astro.props;
       /* ===== INNER PAGE HERO ===== */
       .page-hero { padding: clamp(64px, 8vh, 110px) 0 56px; }
     </style>
+    <noscript><style is:inline>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>
 
   <body>
@@ -262,12 +263,13 @@ const { title, description } = Astro.props;
               <img src="/JitanGupta%20Logo.png" alt="Jitan Gupta" style="height:44px;width:auto;display:block;mix-blend-mode:multiply;margin-bottom:12px;" />
             </a>
             <p class="body" style="font-size:14.5px; max-width: 42ch;">
-              Engineer building AI infrastructure and developer tooling, in public. Mumbai, India.
+              Platform engineer for cloud, Kubernetes and AI. Mumbai, India.
             </p>
           </div>
           <div>
             <h4>Sitemap</h4>
             <ul>
+              <li><a href="/services">Services</a></li>
               <li><a href="/builds">Builds</a></li>
               <li><a href="/frameworks">Frameworks</a></li>
               <li><a href="/case-studies">Case studies</a></li>

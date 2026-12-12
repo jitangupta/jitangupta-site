@@ -17,60 +17,82 @@ interface CsMeta {
 
 const csMeta: Record<string, CsMeta> = {
   "probabilistic-deployment-orchestration": {
-    year: "2024 — Present",
-    domain: "Multi-tenant SaaS",
+    year: "2025",
+    domain: "Homelab POC",
     tags: ["Probabilistic models", "Release engineering", "Multi-tenant", ".NET / Azure"],
     metrics: [
       { k: "Status", v: "Working POC" },
-      { k: "Planning time", v: "2h → 10min" },
-      { k: "Modeled savings", v: "~$17K/yr" },
+      { k: "Planning time (design)", v: "2h → 10min" },
+      { k: "Modeled savings", v: "~$5K/yr" },
       { k: "Tenants modeled", v: "400+" },
     ],
-    lesson: "The hardest part isn't the model. It's getting on-call engineers to trust a probability score at 3am. That trust gap is exactly what AI-assisted dev is wrestling with today — and driving adoption is this POC's next phase.",
+    lesson: "The hardest part isn't the model. It's whether an on-call engineer would trust a probability score at 3am. That trust gap is exactly what AI-assisted dev is wrestling with today, and this POC hasn't had to cross it yet.",
   },
   "multi-tenant-aks-migration": {
-    year: "2024 — Present",
+    year: "2025",
     domain: "Platform migration",
     tags: ["AKS", "Kubernetes", "Multi-tenant", "Migration"],
     metrics: [
       { k: "Tenants migrated", v: "400+" },
       { k: "Downtime per tenant", v: "0s" },
-      { k: "Version lock-in", v: "Solved" },
+      { k: "Per-tenant versions", v: "POC" },
       { k: "Rollback path", v: "Always" },
     ],
     lesson: "We did tenant-by-tenant validation manually. Today I'd put an agent on it — but only with the 5-Check between the agent's signal and a green light to advance.",
   },
+  "regional-observability-hubs-aks": {
+    year: "2026",
+    domain: "Observability",
+    tags: ["AKS", "Mimir", "Loki", "Data residency"],
+    metrics: [
+      { k: "Weekly prod alerts", v: "Down 90%+" },
+      { k: "Hubs", v: "1 per region" },
+      { k: "Retention", v: "30 days" },
+      { k: "In production", v: "2026" },
+    ],
+    lesson: "Decide what's worth shipping before you size storage. Dropping useless logs at the edge is cheaper than storing and indexing them.",
+  },
+  "first-weeks-kubernetes-production-aks": {
+    year: "2026",
+    domain: "Production operations",
+    tags: ["AKS", "Kubernetes", "Node patching", "Alerting"],
+    metrics: [
+      { k: "Alerts, first week", v: "~270" },
+      { k: "Alerts, 2 months in", v: "6–25/wk" },
+      { k: "Patching window", v: "24h → 6h" },
+      { k: "In production", v: "2026" },
+    ],
+    lesson: "A node patch is a failure you can schedule. Set disruption budgets before the first one, not after the alerts.",
+  },
   "university-credit-system-migration": {
     year: "2021 — 2024",
     domain: "Higher ed",
-    tags: ["Legacy modernization", "Payments", "Cloud-native", "Azure"],
+    tags: ["Legacy modernization", "Higher education", "Cloud-native", "Azure"],
     metrics: [
       { k: "Deployment frequency", v: "+300%" },
-      { k: "Legacy systems retired", v: "Several" },
-      { k: "Stakeholders aligned", v: "Many" },
-      { k: "Domain complexity", v: "High" },
+      { k: "Legacy apps unified", v: "3 → 1" },
+      { k: "Usability", v: "+40%" },
+      { k: "Maintenance overhead", v: "-45%" },
     ],
-    lesson: "This is the class of domain where AI-generated code stubs its toe on day one. The system has thirty years of edge cases — none of which are in any training set.",
+    lesson: "This is the class of domain where AI-generated code stubs its toe on day one. I took it over mid-project with no documentation. Documenting one module at a time is what got it moving.",
   },
   "user-management-migration": {
-    year: "2024 — Present",
+    year: "2024",
     domain: "Identity",
-    tags: ["Identity", "ASP.NET Identity", "Migration", "Security"],
+    tags: ["Identity", "Custom ASP.NET Identity", "Migration", "Security"],
     metrics: [
       { k: "Daily authentications", v: "50K+" },
       { k: "Security incidents", v: "0" },
       { k: "Identity drift", v: "0" },
-      { k: "Downtime", v: "0s" },
+      { k: "Forced password resets", v: "0" },
     ],
     lesson: "Identity is where I learned the rule: AI accelerates the boring parts, but a human owns the critical path. That rule sits behind everything I build today.",
   },
 };
 
-const order = Object.keys(csMeta);
-
 const caseStudies = allCaseStudies
   .filter((cs) => !cs.data.draft && csMeta[cs.id])
-  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <PaperLayout title={title} description={description}>
