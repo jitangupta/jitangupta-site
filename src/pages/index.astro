@@ -286,7 +286,7 @@ const homepageCaseStudies = caseStudies
 
       <div class="cs-list">
         {homepageCaseStudies.map((cs) => (
-          <a class="cs-row reveal" href={`/case-studies/${cs.id}`}>
+          <a class="cs-row reveal" href={`/case-studies/${cs.id}/`}>
             <span class="year">{csYears[cs.id]}</span>
             <h3>{cs.data.pageTitle}</h3>
             <p>{csBriefs[cs.id] || cs.data.description}</p>

@@ -5,6 +5,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import ArticleSchema from '../components/schema/ArticleSchema.astro';
 import FAQPageSchema from '../components/schema/FAQPageSchema.astro';
 import VideoObjectSchema from '../components/schema/VideoObjectSchema.astro';
+import { toIsoDateTime } from '../utils/isoDateTime';
 
 type Props = CollectionEntry<'learn'>['data'] & { headings?: { depth: number; slug: string; text: string }[] };
 
@@ -35,7 +36,7 @@ const sections = headings.filter((h) => h.depth === 2);
         name={v.name}
         description={v.description ?? title}
         thumbnailUrl={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
-        uploadDate={v.uploadDate ?? pubDate.toISOString()}
+        uploadDate={v.uploadDate ?? toIsoDateTime(pubDate)}
         contentUrl={`https://www.youtube.com/watch?v=${v.youtubeId}`}
         embedUrl={`https://www.youtube.com/embed/${v.youtubeId}`}
       />
@@ -226,7 +227,7 @@ const sections = headings.filter((h) => h.depth === 2);
 
       <section class="page-hero">
         <div class="wrap reveal">
-          <a class="back-link" href="/writing">← All writing</a>
+          <a class="back-link" href="/writing/">← All writing</a>
           <div><span class="eyebrow">Writing{articleTag && ` · ${articleTag}`}</span></div>
           <h1>{title}</h1>
           {titleTag && <p class="subtitle">{titleTag}</p>}
@@ -328,11 +329,11 @@ const sections = headings.filter((h) => h.depth === 2);
               <h2 style="margin-top: 14px;">More practical writing from the builder's side.</h2>
             </div>
             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <a class="btn primary" href="/writing">
+              <a class="btn primary" href="/writing/">
                 All writing
                 <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"/></svg>
               </a>
-              <a class="btn" href="/contact">Get in touch</a>
+              <a class="btn" href="/contact/">Get in touch</a>
             </div>
           </div>
         </div>
@@ -352,12 +353,12 @@ const sections = headings.filter((h) => h.depth === 2);
           <div>
             <h4>Sitemap</h4>
             <ul>
-              <li><a href="/services">Services</a></li>
-              <li><a href="/builds">Builds</a></li>
-              <li><a href="/frameworks">Frameworks</a></li>
-              <li><a href="/case-studies">Case studies</a></li>
-              <li><a href="/about">About</a></li>
-              <li><a href="/contact">Contact</a></li>
+              <li><a href="/services/">Services</a></li>
+              <li><a href="/builds/">Builds</a></li>
+              <li><a href="/frameworks/">Frameworks</a></li>
+              <li><a href="/case-studies/">Case studies</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/contact/">Contact</a></li>
             </ul>
           </div>
           <div>
@@ -371,9 +372,9 @@ const sections = headings.filter((h) => h.depth === 2);
           <div>
             <h4>Speak with me</h4>
             <ul>
-              <li><a href="/contact">Speaking & podcasts</a></li>
-              <li><a href="/contact">Collaboration</a></li>
-              <li><a href="/contact">Anything serious</a></li>
+              <li><a href="/contact/">Speaking & podcasts</a></li>
+              <li><a href="/contact/">Collaboration</a></li>
+              <li><a href="/contact/">Anything serious</a></li>
             </ul>
           </div>
         </div>

@@ -10,6 +10,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://jitangupta.com',
+  trailingSlash: 'always',
   integrations: [
     mdx(),
     sitemap({
@@ -18,12 +19,12 @@ export default defineConfig({
   ],
 
   redirects: {
-    '/article': '/writing',
+    '/article': '/writing/',
     '/article/[...slug]': '/writing/[...slug]',
-    '/learn': '/writing',
+    '/learn': '/writing/',
     '/learn/[...slug]': '/writing/[...slug]',
-    '/resources/promptmate': '/promptmate',
-    '/promptmate-guide': '/promptmate/getting-started',
+    '/resources/promptmate': '/promptmate/',
+    '/promptmate-guide': '/promptmate/getting-started/',
   },
 
   vite: {

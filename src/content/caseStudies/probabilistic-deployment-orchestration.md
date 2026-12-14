@@ -573,7 +573,7 @@ This POC sits at the intersection I care most about: taking LLMs out of the demo
 
 If your team is building in this space — applied AI on top of real infrastructure, multi-tenant platforms, deployment intelligence — I'd genuinely enjoy comparing notes. This case study is a fair sample of how I work: build the thing end-to-end, measure it honestly, and write down what's still unproven.
 
-[Get in touch](/contact) and tell me what you're building.
+[Get in touch](/contact/) and tell me what you're building.
 
 ---
 
@@ -702,4 +702,4 @@ var searchResults = await _qdrantClient.SearchAsync(
 
 - **Source Code:** [github.com/jitangupta/ai-release-orchestration](https://github.com/jitangupta/ai-release-orchestration)
 
-Working on similar deployment challenges? **[I'd love to hear about it](/contact)**.
+Working on similar deployment challenges? **[I'd love to hear about it](/contact/)**.

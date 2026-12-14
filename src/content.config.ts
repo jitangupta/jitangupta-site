@@ -1,5 +1,15 @@
 import { glob } from 'astro/loaders';
 import { defineCollection, z } from 'astro:content';
+import { toIsoDateTime } from './utils/isoDateTime';
+
+const isoDateTime = z.union([z.string(), z.date()]).transform((value, ctx) => {
+    try {
+        return toIsoDateTime(value);
+    } catch (error) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: (error as Error).message });
+        return z.NEVER;
+    }
+});
 
 const writing = defineCollection({
     loader: glob({ base: './src/content/writing', pattern: '**/*.{md,mdx}' }),
@@ -28,7 +38,7 @@ const writing = defineCollection({
             youtubeId: z.string(),
             name: z.string(),
             description: z.string().optional(),
-            uploadDate: z.string().optional(),
+            uploadDate: isoDateTime.optional(),
         })).optional(),
     }),
 });

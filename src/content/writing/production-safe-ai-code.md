@@ -11,7 +11,7 @@ videos:
   - youtubeId: 'mP4igQr2R0E'
     name: "Don't Ship AI Code Before These 5 Checks"
     description: 'Five guardrails that separate safe deployments from silent bugs in AI-assisted code.'
-    uploadDate: '2026-03-05'
+    uploadDate: '2026-03-05T00:00:00+05:30'
 faq:
   - question: 'Is AI-generated code actually safe to ship to production?'
     answer: 'Only with the same review discipline you would apply to a junior engineer''s work. AI tools (Claude Code, Cursor, Copilot) generate plausible-looking code far faster than humans can read it. The danger is reviewing for plausibility instead of correctness. The 5-Check framework on this page is what I run before any AI-generated change reaches the main branch in my own work.'
@@ -38,7 +38,7 @@ The premise is simple: **AI-generated code is plausible by default, but not corr
 - Tech leads writing review guidelines for AI-assisted work
 - Engineering managers worried about quality regressions from AI adoption
 
-**Last updated:** May 2026 by [Jitan Gupta](/about), Mumbai-based platform engineer.
+**Last updated:** May 2026 by [Jitan Gupta](/about/), Mumbai-based platform engineer.
 
 ## The five checks
 
@@ -73,8 +73,8 @@ This is not theoretical. The 5-Check framework comes from real work:
 
 ## Related reading on this site
 
-- [Claude Code Training in India](/writing/claude-code-hinglish): the workflow side of AI adoption, where the 5-Check framework gets applied.
-- [Claude Code Windows installation guide](/writing/claude-code-windows-installation-guide): the prerequisite if you are not yet running Claude Code locally.
+- [Claude Code Training in India](/writing/claude-code-hinglish/): the workflow side of AI adoption, where the 5-Check framework gets applied.
+- [Claude Code Windows installation guide](/writing/claude-code-windows-installation-guide/): the prerequisite if you are not yet running Claude Code locally.
 
 For the canonical specs:
 
@@ -83,4 +83,4 @@ For the canonical specs:
 
 ## Want this wired into your team's review process?
 
-The framework is free, open, and yours to adopt. The [video above](https://www.youtube.com/watch?v=mP4igQr2R0E) walks through each check with real examples, and the artifacts linked earlier show it applied commit by commit. If you adopt it and something doesn't fit your team's workflow, [tell me](/contact) — the framework improves when people push back on it.
+The framework is free, open, and yours to adopt. The [video above](https://www.youtube.com/watch?v=mP4igQr2R0E) walks through each check with real examples, and the artifacts linked earlier show it applied commit by commit. If you adopt it and something doesn't fit your team's workflow, [tell me](/contact/) — the framework improves when people push back on it.

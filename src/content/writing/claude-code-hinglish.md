@@ -11,19 +11,19 @@ videos:
   - youtubeId: '7JVA1LjRNAw'
     name: 'Context Engineering for Claude Code: Why Prompting Alone Isn''t Enough'
     description: 'Stop one-shot prompting. Engineer Claude''s context with CLAUDE.md, custom commands, skills, and task phases.'
-    uploadDate: '2026-02-27'
+    uploadDate: '2026-02-27T00:00:00+05:30'
   - youtubeId: 'hkYEk-JqafQ'
     name: '3 Powerful Claude Code Features Every Developer Should Use (Hindi)'
     description: '/init for persistent memory, Plan Mode for think-before-code, and --add-dir for multi-project context. Live demo on a real .NET SaaS app.'
-    uploadDate: '2026-02-12'
+    uploadDate: '2026-02-12T00:00:00+05:30'
   - youtubeId: 'yJWw4HAEqG0'
     name: 'Git Worktree + Claude Code: Run 3 AI Agents on One Repo'
     description: 'Production-grade workflow for running parallel Claude Code agents on the same codebase.'
-    uploadDate: '2026-03-12'
+    uploadDate: '2026-03-12T00:00:00+05:30'
   - youtubeId: 'mP4igQr2R0E'
     name: 'Don''t Ship AI Code Before These 5 Checks'
     description: 'Five guardrails that separate safe deployments from silent bugs in AI-assisted code.'
-    uploadDate: '2026-03-05'
+    uploadDate: '2026-03-05T00:00:00+05:30'
 faq:
   - question: 'Is Claude Code suitable for Indian engineering teams?'
     answer: 'Yes. Claude Code works the same way in India as anywhere else, and the API is reachable from Indian networks without special setup. The harder questions are usually about team workflow, CLAUDE.md conventions, and code review discipline. That is what most of my videos and written guides actually focus on.'
@@ -49,18 +49,18 @@ This page is a living guide for Indian engineering teams and individual engineer
 - Indian developers comparing Claude Code, Cursor, and GitHub Copilot
 - Anyone who has tried Claude Code casually and wants a proper workflow
 
-**Last updated:** May 2026 by [Jitan Gupta](/about), Mumbai-based platform engineer.
+**Last updated:** May 2026 by [Jitan Gupta](/about/), Mumbai-based platform engineer.
 
 ## What you will actually get out of this guide
 
 Most "Claude Code tutorial" content stops at installation. This guide goes deeper because that is where teams fail in production:
 
-- **Installing Claude Code on Windows via WSL.** A standalone, step-by-step walkthrough lives at [/writing/claude-code-windows-installation-guide](/writing/claude-code-windows-installation-guide).
+- **Installing Claude Code on Windows via WSL.** A standalone, step-by-step walkthrough lives at [/writing/claude-code-windows-installation-guide](/writing/claude-code-windows-installation-guide/).
 - **Context engineering with CLAUDE.md.** The single highest-leverage thing a team can do. Covered in the first video below.
 - **Plan Mode and `/init`.** How to get Claude to think before it writes, instead of generating plausible-looking but wrong code.
 - **Multi-project setups with `--add-dir`.** For monorepos and split repos.
 - **Running parallel agents with Git Worktree.** A 3-to-4x speed-up for engineers comfortable with branching.
-- **Production safety checks.** Five guardrails I run before any AI-generated code reaches main, documented in the fifth video below and on [/writing/production-safe-ai-code](/writing/production-safe-ai-code).
+- **Production safety checks.** Five guardrails I run before any AI-generated code reaches main, documented in the fifth video below and on [/writing/production-safe-ai-code](/writing/production-safe-ai-code/).
 
 These map directly to what I teach on the [YouTube channel](https://www.youtube.com/@jitangupta), video by video, from real production work.
 
@@ -84,4 +84,4 @@ These are worth reading once. After that, reach for the videos and the code. Doi
 
 ## Want to go deeper?
 
-Everything on this page is taught free on the [YouTube channel](https://www.youtube.com/@jitangupta), in Hinglish, against real codebases. Start with the videos above, then read the [production safety framework](/writing/production-safe-ai-code) before any AI-generated code reaches your main branch. Questions or feedback? [Get in touch](/contact).
+Everything on this page is taught free on the [YouTube channel](https://www.youtube.com/@jitangupta), in Hinglish, against real codebases. Start with the videos above, then read the [production safety framework](/writing/production-safe-ai-code/) before any AI-generated code reaches your main branch. Questions or feedback? [Get in touch](/contact/).
