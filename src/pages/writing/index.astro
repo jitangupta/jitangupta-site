@@ -8,7 +8,7 @@ const writingPages = (await getCollection('writing')).sort(
 ).filter((entry) => !entry.data.draft);
 
 const seoTitle = "Writing · Claude Code, MCP & Agentic Workflow Articles";
-const seoDescription = "Practical articles on Claude Code, the Model Context Protocol (MCP), and agentic workflows. Each piece is grounded in something I've shipped, not a survey of the field.";
+const seoDescription = "Claude Code, MCP and agentic workflows: practical articles on what works in real builds, each one grounded in something I have shipped and run myself.";
 ---
 
 <PaperLayout title={seoTitle} description={seoDescription}>

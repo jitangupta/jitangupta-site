@@ -2,6 +2,8 @@
 title: 'The Testability Seam: Making State-Gated UI Testable by AI Agents'
 titleTag: 'A URL-parameter pattern for injecting extension storage state — and the production-gating rule that makes it safe'
 description: 'A build-time-gated URL hook that lets AI agents seed chrome.storage.local and reach any state-dependent UI component — plus the production rule that makes it safe.'
+seoDescription: "Testability seam for AI agents: seed chrome.storage.local through a build-gated URL hook, reach any state-dependent UI and keep it out of production."
+seoTitle: "Testability Seam: Making State-Gated UI Testable by AI"
 pubDate: '2026-06-24'
 heroImage: '/writing/agent-testability-seam-pattern.png'
 articleTag: 'AI engineering'

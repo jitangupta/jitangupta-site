@@ -25,6 +25,7 @@ export default defineConfig({
     '/learn/[...slug]': '/writing/[...slug]',
     '/resources/promptmate': '/promptmate/',
     '/promptmate-guide': '/promptmate/getting-started/',
+    '/writing/migrating-authentication-aka-user-management': '/case-studies/user-management-migration/',
   },
 
   vite: {

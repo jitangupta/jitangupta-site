@@ -3,6 +3,7 @@ title: "First weeks of Kubernetes in production: patching, startup order and dis
 pageTitle: "First weeks of Kubernetes in production: patching, startup order and disruptions"
 seoTitle: "AKS Node Patching, PDBs and Init Containers in Production"
 description: "What broke in the first weeks after moving a multi-tenant SaaS platform to AKS, how alerts showed it, and the Kubernetes settings I added after each patching run."
+seoDescription: "AKS node patching, PDBs and init containers: see what broke in the first weeks of a multi-tenant SaaS on AKS and the settings I changed to fix it."
 pubDate: "2026-12-12"
 heroImage: "/images/node-drain-pdb.png"
 articleTag: "Kubernetes"

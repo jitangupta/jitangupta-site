@@ -2,6 +2,7 @@
 title: 'Identity Server Jargon & Related Terminology'
 titleTag: 'A Complete Guide'
 description: 'A complete guide to Identity Server terminology, including authentication, authorization, OAuth 2.0, OpenID Connect, and the differences between Identity Server & IdentityServer4.'
+seoDescription: "Identity Server terminology made clear: authentication, authorization, OAuth 2.0, OpenID Connect and how Identity Server differs from IdentityServer4."
 pubDate: '20 Feb 2025'
 heroImage: '/articles/identity-server-terminology2.jpg'
 articleTag: 'Software Architecture'

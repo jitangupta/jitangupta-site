@@ -2,6 +2,7 @@
 title: 'Claude Code Training in India: A Practical Guide in Hinglish'
 titleTag: 'For Indian engineers who want to actually use Claude Code in production'
 description: 'A practical, Hinglish-friendly guide to Claude Code for Indian engineering teams. Installation, daily workflows, Plan Mode, CLAUDE.md, multi-project setups, and Git Worktree, all from production use.'
+seoDescription: "Claude Code training in India with Hinglish videos: build a daily workflow with Plan Mode, CLAUDE.md and Git Worktree, drawn from production use."
 pubDate: '2026-04-15'
 updatedDate: '2026-05-02'
 heroImage: '/writing/abstract-terminal-banner.png'
