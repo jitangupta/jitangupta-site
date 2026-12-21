@@ -1,9 +1,10 @@
 ---
 title: 'User Management Migration'
 pageTitle: 'How We Future-Proofed User Management with a Custom ASP.NET Identity Build'
-seoTitle: 'Enterprise User Management Migration | Membership to Custom ASP.NET Identity'
+seoTitle: "User Management Migration: Membership to ASP.NET Identity"
 summary: 'We migrated a multi-tenant User Management System from deprecated Microsoft Membership to a custom-built version of ASP.NET Identity, hosted on Azure App Service. This change cut technical debt and enabled 24/7 auto-scaling. It was done with a planned rollback path, no forced password resets, and no data lost.'
 description: 'Case study: Learn how we eliminated technical debt by migrating a legacy User Management System to a custom-built version of ASP.NET Identity, with fallback mechanisms ensuring business continuity.'
+seoDescription: "ASP.NET Identity migration with no forced password resets: see how a multi-tenant system moved off Membership to a custom build with a rollback path."
 pubDate: '1 Apr 2025'
 heroImage: '/case-study/User Management Case Study.jpg'
 articleTag: 'Software Migration'

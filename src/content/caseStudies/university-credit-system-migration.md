@@ -1,9 +1,10 @@
 ---
 title: 'University Credit System Modernization'
 pageTitle: 'How We Rebuilt a University’s Legacy Credit System with Cloud-Native Architecture – and Improved Deployment Frequency by 300%'
-seoTitle: 'Legacy to Cloud: How We Rebuilt a University Credit System and Improved Deployment Frequency by 300%'
+seoTitle: "Legacy to Cloud: Rebuilding a University Credit System"
 summary: 'We modernized a leading North American university’s outdated credit evaluation system by rebuilding it as a scalable, mobile-friendly, cloud-native platform using .NET Core, Angular, and Azure.'
 description: 'Case study: Discover how we replaced three monolithic WebForms applications with a unified .NET Core and Angular platform hosted on Azure, boosting usability, scalability, and performance for a university’s mission-critical credit system.'
+seoDescription: "Legacy to cloud migration of a university credit system: three WebForms apps rebuilt as one .NET Core and Angular platform, deploying 300% more often."
 pubDate: '24 Apr 2025'
 heroImage: '/case-study/credit-management/Credit Management System banner.png'
 articleTag: 'Legacy Modernization'

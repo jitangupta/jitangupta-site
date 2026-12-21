@@ -9,9 +9,9 @@ import { getCollection } from "astro:content";
 
 const caseStudies = (await getCollection("caseStudies")).filter((cs) => !cs.data.draft);
 
-const homeTitle = "Jitan Gupta | Kubernetes migration, observability and AI platforms";
+const homeTitle = "Jitan Gupta | Kubernetes, Observability, AI Platforms";
 const homeDescription =
-  "Platform engineer for cloud, Kubernetes and AI. I moved a 400+ tenant SaaS from Azure VMs to AKS with zero downtime per tenant. I also set up observability and build AI on the platform.";
+  "Kubernetes migration, observability and AI platforms: I moved a 400+ tenant SaaS from Azure VMs to AKS with zero downtime per tenant. See how I work.";
 
 const workSteps = [
   { name: "Assessment", detail: "What runs today, what it depends on, and what could go wrong." },

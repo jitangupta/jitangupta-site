@@ -2,6 +2,8 @@
 title: 'Evals and Golden Sets: Notes From Building My First Eval Harness'
 titleTag: 'Golden sets, the run-grade-decide loop, and how a hand-labeled labels.md file calibrates an LLM judge, updated as I ship each eval'
 description: 'Why evals exist, what a golden set actually is, the run-grade-decide loop, and a real labels.md file that ranks 14 of my own LinkedIn posts to calibrate an LLM judge. Written while building it, not after.'
+seoDescription: "Evals and golden sets explained through my first eval harness: the run-grade-decide loop and a real labels.md file that ranks 14 of my LinkedIn posts."
+seoTitle: "Evals and Golden Sets: Building My First Eval Harness"
 pubDate: '2026-07-04'
 heroImage: '/writing/evals-and-golden-sets-hero.png'
 articleTag: 'AI engineering'

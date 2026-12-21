@@ -2,6 +2,7 @@
 title: 'Production-Safe AI Code: A 5-Check Framework Before You Ship'
 titleTag: 'Five guardrails to keep AI-generated code from quietly breaking production'
 description: 'A practical framework for engineering teams shipping AI-generated code. Five checks (correctness, scope, security, performance, observability) before a single AI-written line reaches main.'
+seoDescription: "Production-safe AI code needs five checks: correctness, scope, security, performance and observability. Run them before AI-written code reaches main."
 pubDate: '2026-04-22'
 updatedDate: '2026-05-02'
 heroImage: '/writing/production-safe-ai-code-hero.png'

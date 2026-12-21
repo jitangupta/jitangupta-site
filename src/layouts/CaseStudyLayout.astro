@@ -9,7 +9,7 @@ type Heading = { depth: number; slug: string; text: string };
 type Props = CollectionEntry<'caseStudies'>['data'] & { headings?: Heading[] };
 
 const {
-  pageTitle, seoTitle, summary, description, pubDate, updatedDate, heroImage, articleTag, stats,
+  pageTitle, seoTitle, seoDescription, summary, description, pubDate, updatedDate, heroImage, articleTag, stats,
   aiBridge, testimonial, testimonialAuthor, testimonialAuthorTitle, testimonialAuthorCompany,
   headings = [], fitCheck, fitFacts,
 } = Astro.props;
@@ -39,7 +39,7 @@ const bodyHtml = hasSummary ? articleHtml.slice(nextSection) : articleHtml;
 <!doctype html>
 <html lang="en" data-theme="paper">
   <head>
-    <BaseHead title={seoTitle} description={description} image={heroImage} />
+    <BaseHead title={seoTitle} description={seoDescription ?? description} image={heroImage} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

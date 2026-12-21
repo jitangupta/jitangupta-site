@@ -1,8 +1,9 @@
 ---
 title: "AI-Powered Deployment Orchestration for Multi-Tenant SaaS: A Working RAG POC | Jitan Gupta"
 pageTitle: "AI-Powered Release Orchestration for Multi-Tenant SaaS"
-seoTitle: "AI-Powered Deployment Orchestration for Multi-Tenant SaaS: A Working RAG POC | Jitan Gupta"
+seoTitle: "AI Deployment Orchestration for Multi-Tenant SaaS: RAG POC"
 description: "A working end-to-end RAG + LLM POC that recommends which tenants need upgrades — designed to cut release planning from 2 hours to 10 minutes. Real code, 8-week roadmap. Built with .NET + Azure AI + Qdrant."
+seoDescription: "AI deployment orchestration for multi-tenant SaaS: see how a RAG POC on modeled data is designed to cut release planning from 2 hours to 10 minutes."
 pubDate: "2025-11-29"
 heroImage: "/images/RAG Powered Recommendation Engine.png"
 articleTag: "AI & DevOps"
